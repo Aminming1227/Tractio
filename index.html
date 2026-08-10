@@ -116,6 +116,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 #section-tractio .build-card .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 #section-tractio .build-hint { color: #F97316; font-size: 13px; text-align: center; margin-top: 12px; }
 #section-tractio .build-hint.hidden { display: none; }
+#section-tractio .web-logo-note.hidden { display: none; }
 @media (max-width: 1100px) { #section-tractio .price-grid { grid-template-columns: 1fr 1fr; max-width: 880px; margin: 0 auto; } }
 @media (max-width: 700px) { #section-tractio .price-grid { grid-template-columns: 1fr; } }
 #section-tractio .price-card { background: #1C1C1E; border-radius: 12px; padding: 36px 28px; border: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; position: relative; }
@@ -568,11 +569,21 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
         <div class="form-group"><label>Email</label><input type="email" name="email" required /><div class="err">Please enter a valid email.</div></div>
         <div class="form-group"><label>Phone Number</label><input type="tel" name="phone" required /><div class="err">Please enter a valid phone number.</div></div>
         <div class="form-group"><label>Business Name</label><input type="text" name="businessName" required /><div class="err">Please enter your business name.</div></div>
+        <div class="form-group">
+          <label>Do you have a logo?</label>
+          <select name="has_logo" required>
+            <option value="" disabled selected></option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+          <div class="err">Please let us know if you have a logo.</div>
+        </div>
+        <p class="web-logo-note hidden" id="trac-webLogoNote" style="color:#A1A1A6;margin-bottom:20px;font-size:13px;line-height:1.6">Great — I'll email you after you submit so you can send it over. Any format works (JPEG, PNG, even a photo of your truck or sign).</p>
         <div class="form-group"><label>Describe what you want your website to include</label><textarea name="websiteDetails" rows="5" placeholder="Services, pages, style, colors, examples of sites you like — anything you want on your site." required></textarea><div class="err">Please tell us a bit about what you want.</div></div>
         <p style="color:#A1A1A6;margin-bottom:20px;font-size:13px;line-height:1.6">Have photos you'd like on your site? Email them to <a href="mailto:hello.tractio@gmail.com" style="color:#F97316;text-decoration:underline">hello.tractio@gmail.com</a> and we'll add them in.</p>
         <div class="form-group"><div class="cf-turnstile" data-sitekey="0x4AAAAAADXTTH75JvNuRpdN" data-theme="dark"></div></div>
         <div class="modal-actions"><button type="submit" class="btn btn-primary">Send Website Request</button></div>
-        <div class="form-success" id="trac-webSuccess"><strong>Thanks! We got your website request.</strong><br>Send any photos you'd like on your site to <a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a> and we'll be in touch.</div>
+        <div class="form-success" id="trac-webSuccess" role="status" tabindex="-1"><strong>Thanks — I've got your info.</strong><br>I'll review your details and send an invoice to your email within 24 hours. Once the $250 deposit is paid, I'll start building your site.<div class="modal-actions"><button type="button" class="btn btn-primary" id="trac-webSuccessClose">Close</button></div></div>
         <div class="form-error" id="trac-webError">Something went wrong. Please email us directly at <a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a>.</div>
       </form>
     </div>
@@ -815,10 +826,16 @@ function initTractio() {
     const webClose = document.getElementById('trac-webModalClose');
     const webSuccess = document.getElementById('trac-webSuccess');
     const webError = document.getElementById('trac-webError');
+    const webLogoSelect = webForm.querySelector('select[name="has_logo"]');
+    const webLogoNote = document.getElementById('trac-webLogoNote');
+    webLogoSelect.addEventListener('change', () => {
+      webLogoNote.classList.toggle('hidden', webLogoSelect.value !== 'Yes');
+    });
     function resetWebForm() {
       webForm.reset();
       webSuccess.style.display = 'none';
       webError.style.display = 'none';
+      webLogoNote.classList.add('hidden');
       webForm.querySelectorAll('.form-group.invalid').forEach(g => g.classList.remove('invalid'));
       webForm.querySelectorAll('.form-group, .modal-actions, .modal-step-num, h3, p').forEach(el => { el.style.display = ''; });
       if (window.turnstile && typeof window.turnstile.reset === 'function') { try { window.turnstile.reset(); } catch (e) {} }
@@ -828,10 +845,13 @@ function initTractio() {
       webModal.classList.add('open');
       webModal.setAttribute('aria-hidden','false');
       document.body.style.overflow = 'hidden';
+      const firstField = webForm.querySelector('input:not([type="hidden"]), textarea, select');
+      if (firstField) firstField.focus();
     }
     function closeWebModal() { webModal.classList.remove('open'); webModal.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
     root.querySelectorAll('[data-trac-open-web]').forEach(b => b.addEventListener('click', openWebModal));
     webClose.addEventListener('click', closeWebModal);
+    document.getElementById('trac-webSuccessClose').addEventListener('click', closeWebModal);
     webModal.addEventListener('click', e => { if (e.target === webModal) closeWebModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && webModal.classList.contains('open')) closeWebModal(); });
     webForm.querySelectorAll('input, textarea').forEach(f => {
@@ -852,22 +872,32 @@ function initTractio() {
     webForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!validateWebForm()) return;
-      const data = Object.fromEntries(new FormData(webForm).entries());
-      webSuccess.style.display = 'none'; webError.style.display = 'none';
+      webError.style.display = 'none';
       const tsInput = webForm.querySelector('input[name="cf-turnstile-response"]');
       if (!tsInput || !tsInput.value) {
         alert('Please wait for the security check to load, then try again.');
         return;
       }
-      data['cf-turnstile-response'] = tsInput.value;
-      data._subject = 'Tractio — Website request';
+      const submitBtn = webForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      const fd = new FormData(webForm);
+      fd.append('_subject', 'Tractio — Website request');
       try {
-        const res = await fetch(SERVICE_ENDPOINTS['Website'], { method: 'POST', headers: {'Accept':'application/json','Content-Type':'application/json'}, body: JSON.stringify(data) });
+        const res = await fetch(SERVICE_ENDPOINTS['Website'], { method: 'POST', headers: {'Accept':'application/json'}, body: fd });
         if (!res.ok) throw new Error('Submit failed');
         webForm.querySelectorAll('.form-group, .modal-actions, .modal-step-num, h3, p').forEach(el => { el.style.display = 'none'; });
         webSuccess.style.display = 'block';
+        webSuccess.querySelectorAll('.modal-actions').forEach(el => { el.style.display = ''; });
+        webSuccess.focus();
+        webForm.reset();
+        webLogoNote.classList.add('hidden');
       } catch (err) {
         webError.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
       }
     });
   })();
