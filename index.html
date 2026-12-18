@@ -3,495 +3,453 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Tractio — AI Phone Agents & Custom Websites for Small Businesses</title>
-<meta name="description" content="Tractio helps small businesses win more customers two ways: AI phone agents that answer every call 24/7, qualify leads, and book jobs — and clean, custom, mobile-friendly websites that get you found online." />
+<title>Tractio — Custom websites & AI phone agents for small businesses</title>
+<meta name="description" content="Tractio builds clean, custom, mobile-friendly websites that bring you more work — plus AI phone agents that answer every call, qualify leads, and book jobs. Built for contractors and small local businesses." />
 <link rel="icon" type="image/png" href="tractio-logo-2.png" />
-<meta property="og:title" content="Tractio — AI Phone Agents & Custom Websites for Small Businesses">
-<meta property="og:description" content="Tractio helps small businesses win more customers two ways: AI phone agents that answer every call 24/7, qualify leads, and book jobs — and clean, custom, mobile-friendly websites that get you found online.">
+<meta property="og:title" content="Tractio — Custom websites & AI phone agents for small businesses">
+<meta property="og:description" content="Clean, custom, mobile-friendly websites that bring you more work — plus AI phone agents that answer every call, qualify leads, and book jobs.">
 <meta property="og:image" content="https://tractio.co/tractio-logo.png">
 <meta property="og:url" content="https://tractio.co">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Cloudflare Turnstile -->
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
 :root {
-  --tractio-bg: #1C1C1E; --tractio-card: #2A2A2A; --tractio-orange: #F97316;
+  --paper: #FDF8F3;
+  --paper-alt: #F7EFE6;
+  --ink: #1A1715;
+  --muted: #6B625C;
+  --accent: #E8622A;
+  --accent-dk: #CE4F1C;
+  --accent-sf: #FDEDE4;
+  --line: rgba(26,23,21,0.08);
+  --shadow: 0 24px 60px -28px rgba(26,23,21,0.22);
+  --shadow-sm: 0 10px 30px -18px rgba(26,23,21,0.20);
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { font-family: 'Space Grotesk', sans-serif; background: #1C1C1E; color: #FFF; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { font-family: 'Manrope', system-ui, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 
-/* ========== TRACTIO ========== */
-#section-tractio { background: #1C1C1E; color: #FFFFFF; }
-#section-tractio .trac-idbar { background: #1C1C1E; height: 80px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-#section-tractio .trac-idbar img { height: 56px; }
-#section-tractio .trac-idbar a { color: #F97316; font-size: 14px; cursor: pointer; }
-#section-tractio .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-#section-tractio a { color: inherit; text-decoration: none; }
-#section-tractio .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; border-radius: 8px; font-weight: 600; font-size: 15px; transition: transform .2s, background .2s, box-shadow .2s; cursor: pointer; border: 2px solid transparent; }
-#section-tractio .btn-primary { background: #F97316; color: #FFF; }
-#section-tractio .btn-primary:hover { background: #EA580C; transform: translateY(-1px); }
-#section-tractio .btn-outline { background: transparent; border: 2px solid #FFF; color: #FFF; }
-#section-tractio .btn-outline:hover { background: #FFF; color: #1C1C1E; }
-#section-tractio .btn-orange-outline { background: transparent; border: 2px solid #F97316; color: #F97316; }
-#section-tractio .btn-orange-outline:hover { background: #F97316; color: #FFF; }
-#section-tractio .btn-dark { background: #1C1C1E; color: #FFF; padding: 18px 32px; font-size: 17px; }
-#section-tractio .btn-dark:hover { background: #000; transform: translateY(-1px); }
-#section-tractio .btn-lg { padding: 16px 32px; font-size: 17px; }
-#section-tractio .hero { position: relative; min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; padding: 80px 24px; }
-#section-tractio #trac-particles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
-#section-tractio .hero-content { position: relative; z-index: 1; max-width: 900px; }
-#section-tractio .hero-logo { width: min(420px,80vw); height: auto; margin: 0 auto 32px; }
-#section-tractio .pill { display: inline-block; background: rgba(249,115,22,0.15); color: #F97316; border: 1px solid rgba(249,115,22,0.3); padding: 8px 18px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; margin-bottom: 28px; }
-#section-tractio .hero h1 { font-size: clamp(40px,6.5vw,72px); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 24px; }
-#section-tractio .hero p.sub { font-size: clamp(17px,1.6vw,20px); color: #A1A1A6; max-width: 720px; margin: 0 auto 36px; }
-#section-tractio .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
-#section-tractio .fineprint { color: #6E6E73; font-size: 13px; }
-#section-tractio section { padding: 100px 0; position: relative; }
-#section-tractio .label { display: inline-block; color: #F97316; font-size: 13px; font-weight: 600; letter-spacing: 0.15em; margin-bottom: 18px; text-transform: uppercase; }
-#section-tractio .section-head { text-align: center; margin-bottom: 64px; }
-#section-tractio .section-head h2 { font-size: clamp(32px,4.4vw,52px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; max-width: 850px; margin: 0 auto; }
-#section-tractio .problem { background: #2A2A2A; }
-#section-tractio .problem-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
-#section-tractio .problem-card { background: #1C1C1E; border-left: 3px solid #F97316; padding: 32px; border-radius: 8px; }
-#section-tractio .problem-card h3 { font-size: 22px; font-weight: 600; margin-bottom: 12px; }
-#section-tractio .problem-card p { color: #A1A1A6; font-size: 16px; }
-#section-tractio .solution { background: #1C1C1E; }
-#section-tractio .solution-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; max-width: 1000px; margin: 0 auto; }
-#section-tractio .feature-card { background: #2A2A2A; border-top: 3px solid #F97316; padding: 36px; border-radius: 10px; }
-#section-tractio .feature-icon { width: 48px; height: 48px; border-radius: 10px; background: rgba(249,115,22,0.12); display: flex; align-items: center; justify-content: center; color: #F97316; margin-bottom: 20px; }
-#section-tractio .feature-card h3 { font-size: 22px; font-weight: 600; margin-bottom: 10px; }
-#section-tractio .feature-card p { color: #A1A1A6; }
-#section-tractio .how { background: #2A2A2A; }
-#section-tractio .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; position: relative; margin-bottom: 56px; }
-#section-tractio .steps::before { content: ""; position: absolute; top: 36px; left: 14%; right: 14%; border-top: 2px dashed #F97316; opacity: .5; z-index: 0; }
-#section-tractio .step { text-align: center; position: relative; z-index: 1; padding: 0 12px; }
-#section-tractio .step-num { width: 72px; height: 72px; border-radius: 50%; background: #F97316; color: #FFF; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 22px; box-shadow: 0 0 0 8px #2A2A2A; }
-#section-tractio .step h3 { font-size: 22px; font-weight: 600; margin-bottom: 10px; }
-#section-tractio .step p { color: #A1A1A6; font-size: 15px; }
-#section-tractio .how-cta { text-align: center; }
-#section-tractio .results { background: #1C1C1E; }
-#section-tractio .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-bottom: 64px; }
-#section-tractio .stat-card { background: #2A2A2A; border-radius: 12px; padding: 40px 28px; text-align: center; border-bottom: 3px solid #F97316; }
-#section-tractio .stat-num { font-size: 48px; font-weight: 700; color: #F97316; margin-bottom: 8px; letter-spacing: -0.02em; }
-#section-tractio .stat-card h3 { font-size: 18px; margin-bottom: 10px; font-weight: 600; }
-#section-tractio .stat-card p { color: #A1A1A6; font-size: 15px; }
-#section-tractio .testimonials { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
-#section-tractio .testimonial { background: #2A2A2A; border-left: 3px solid #F97316; padding: 28px; border-radius: 8px; }
-#section-tractio .testimonial blockquote { font-style: italic; color: #FFF; margin-bottom: 16px; font-size: 16px; }
-#section-tractio .testimonial cite { color: #A1A1A6; font-style: normal; font-size: 14px; }
-#section-tractio .pricing { background: #2A2A2A; }
-#section-tractio .toggle-wrap { display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 48px; }
-#section-tractio .toggle-label { color: #A1A1A6; font-size: 15px; font-weight: 500; cursor: pointer; user-select: none; }
-#section-tractio .toggle-label.active { color: #FFF; }
-#section-tractio .toggle-savings { background: rgba(249,115,22,0.15); color: #F97316; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin-left: 6px; }
-#section-tractio .toggle { position: relative; width: 52px; height: 28px; background: #1C1C1E; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; }
-#section-tractio .toggle-dot { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; background: #F97316; border-radius: 50%; transition: transform .25s; }
-#section-tractio .toggle.active .toggle-dot { transform: translateX(24px); }
-#section-tractio .price-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; align-items: stretch; }
-#section-tractio .build-card { background: #1C1C1E; border: 2px solid #F97316; border-radius: 12px; padding: 28px 24px; display: flex; flex-direction: column; position: relative; }
-#section-tractio .build-card h3 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
-#section-tractio .build-sub { color: #A1A1A6; font-size: 14px; margin-bottom: 18px; }
-#section-tractio .build-feature-list { list-style: none; margin: 0 0 18px; flex: 1; }
-#section-tractio .build-feature-list li { display: flex; align-items: flex-start; gap: 12px; padding: 11px 10px; border-radius: 6px; cursor: pointer; transition: background 0.15s; font-size: 14px; color: #FFF; }
-#section-tractio .build-feature-list li:hover { background: rgba(249,115,22,0.06); }
-#section-tractio .build-feature-list li.disabled { cursor: not-allowed; background: rgba(249,115,22,0.08); }
-#section-tractio .build-feature-list li.disabled:hover { background: rgba(249,115,22,0.08); }
-#section-tractio .build-checkbox { flex-shrink: 0; width: 18px; height: 18px; border: 2px solid #F97316; border-radius: 4px; background: transparent; position: relative; margin-top: 2px; transition: background 0.15s; }
-#section-tractio .build-feature-list li.checked .build-checkbox { background: #F97316; }
-#section-tractio .build-feature-list li.checked .build-checkbox::after { content: ''; position: absolute; left: 4px; top: 0px; width: 6px; height: 11px; border: solid #FFFFFF; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-#section-tractio .build-feature-text { flex: 1; line-height: 1.4; }
-#section-tractio .build-required-tag { display: inline-block; background: #F97316; color: #FFF; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; padding: 2px 6px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
-#section-tractio .build-feature-price { display: block; color: #A1A1A6; font-size: 12px; margin-top: 3px; font-variant-numeric: tabular-nums; }
-#section-tractio .build-total { background: rgba(249,115,22,0.1); border: 1px solid rgba(249,115,22,0.35); border-radius: 8px; padding: 16px 18px; margin-bottom: 18px; }
-#section-tractio .build-total-label { color: #A1A1A6; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
-#section-tractio .build-total-amount { color: #FFF; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; }
-#section-tractio .build-total-amount .accent { color: #F97316; }
-#section-tractio .build-card .btn { width: 100%; }
-#section-tractio .build-card .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-#section-tractio .build-hint { color: #F97316; font-size: 13px; text-align: center; margin-top: 12px; }
-#section-tractio .build-hint.hidden { display: none; }
-#section-tractio .web-logo-note.hidden { display: none; }
-@media (max-width: 1100px) { #section-tractio .price-grid { grid-template-columns: 1fr 1fr; max-width: 880px; margin: 0 auto; } }
-@media (max-width: 700px) { #section-tractio .price-grid { grid-template-columns: 1fr; } }
-#section-tractio .price-card { background: #1C1C1E; border-radius: 12px; padding: 36px 28px; border: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; position: relative; }
-#section-tractio .price-card.featured { border-color: #F97316; transform: translateY(-10px); }
-#section-tractio .popular-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #F97316; color: #FFF; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; padding: 6px 14px; border-radius: 999px; }
-#section-tractio .price-card h3 { font-size: 22px; font-weight: 600; margin-bottom: 14px; }
-#section-tractio .price-amount { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
-#section-tractio .price-sub { color: #A1A1A6; font-size: 14px; margin-bottom: 24px; }
-#section-tractio .price-features { list-style: none; margin-bottom: 28px; flex: 1; }
-#section-tractio .price-features li { padding: 8px 0; color: #A1A1A6; font-size: 15px; display: flex; align-items: flex-start; gap: 10px; }
-#section-tractio .price-features li::before { content: "✓"; color: #F97316; font-weight: 700; flex-shrink: 0; }
-#section-tractio .price-card .btn { width: 100%; }
-#section-tractio .pricing-foot { text-align: center; color: #6E6E73; font-size: 14px; margin-top: 36px; }
-/* ===== Chooser hero ===== */
-#section-tractio .chooser { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; max-width: 780px; margin: 8px auto 0; }
-#section-tractio .choose-card { background: #2A2A2A; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 34px 30px; text-align: left; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; display: flex; flex-direction: column; }
-#section-tractio .choose-card:hover { transform: translateY(-4px); border-color: #F97316; box-shadow: 0 14px 44px rgba(0,0,0,0.38); }
-#section-tractio .choose-icon { width: 52px; height: 52px; border-radius: 12px; background: rgba(249,115,22,0.12); display: flex; align-items: center; justify-content: center; color: #F97316; margin-bottom: 20px; }
-#section-tractio .choose-card h3 { font-size: 21px; font-weight: 600; margin-bottom: 10px; line-height: 1.2; }
-#section-tractio .choose-card p { color: #A1A1A6; font-size: 15px; margin-bottom: 22px; flex: 1; }
-#section-tractio .choose-go { color: #F97316; font-weight: 600; font-size: 15px; }
-@media (max-width: 640px) { #section-tractio .chooser { grid-template-columns: 1fr; } }
-/* ===== Service header band ===== */
-#section-tractio .svc-header { text-align: center; padding: 76px 0 12px; }
-#section-tractio .svc-header.svc-phone { background: #2A2A2A; }
-#section-tractio .svc-header.svc-web { background: #1C1C1E; }
-#section-tractio .svc-eyebrow { display: inline-block; color: #F97316; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 16px; }
-#section-tractio .svc-header h2 { font-size: clamp(30px,4.2vw,48px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; max-width: 800px; margin: 0 auto 18px; }
-#section-tractio .svc-header p { color: #A1A1A6; font-size: 18px; max-width: 640px; margin: 0 auto; }
-/* ===== Website service ===== */
-#section-tractio .web-problem { background: #2A2A2A; }
-#section-tractio .web-solution { background: #1C1C1E; }
-#section-tractio .web-how { background: #2A2A2A; }
-#section-tractio .web-included { background: #1C1C1E; }
-#section-tractio .web-included .solution-grid { grid-template-columns: repeat(3,1fr); max-width: none; }
-#section-tractio .web-pricing { background: #2A2A2A; }
-#section-tractio .web-lead { max-width: 640px; margin: 0 auto 44px; text-align: center; color: #A1A1A6; font-size: 18px; line-height: 1.7; }
-#section-tractio .web-card { max-width: 520px; margin: 0 auto; background: #1C1C1E; border: 1px solid rgba(249,115,22,0.35); border-radius: 12px; padding: 40px; text-align: center; }
-#section-tractio .web-card h3 { font-size: 22px; font-weight: 600; margin-bottom: 14px; }
-#section-tractio .web-card .price-amount { font-size: 32px; font-weight: 700; margin-bottom: 4px; }
-#section-tractio .web-card .price-sub { color: #A1A1A6; font-size: 14px; margin-bottom: 28px; }
-#section-tractio .web-card .price-features { text-align: left; max-width: 380px; margin: 0 auto 28px; }
-#section-tractio .web-card .btn { width: 100%; }
-#section-tractio .web-note { color: #6E6E73; font-size: 14px; margin-top: 20px; }
-#section-tractio .faq { background: #1C1C1E; }
-#section-tractio .faq-list { max-width: 800px; margin: 0 auto; }
-#section-tractio .faq-item { background: #2A2A2A; border-radius: 8px; margin-bottom: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.04); transition: border-color .25s; }
-#section-tractio .faq-item.open { border-color: #F97316; }
-#section-tractio .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; text-align: left; font-size: 17px; font-weight: 500; color: #FFF; }
-#section-tractio .faq-icon { width: 24px; height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #F97316; font-size: 22px; font-weight: 300; transition: transform .3s; }
-#section-tractio .faq-item.open .faq-icon { transform: rotate(45deg); }
-#section-tractio .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; color: #A1A1A6; }
-#section-tractio .faq-a-inner { padding: 0 26px 24px; font-size: 16px; line-height: 1.7; }
-#section-tractio .final-cta { background: linear-gradient(135deg, #F97316 0%, #EA580C 100%); padding: 96px 24px; text-align: center; }
-#section-tractio .final-cta h2 { font-size: clamp(32px,4.5vw,52px); font-weight: 700; color: #1C1C1E; max-width: 850px; margin: 0 auto 20px; letter-spacing: -0.02em; line-height: 1.1; }
-#section-tractio .final-cta p { color: rgba(28,28,30,0.85); font-size: 18px; max-width: 680px; margin: 0 auto 36px; }
-#section-tractio .trac-footbar { background: #111; padding: 32px 40px; display: flex; justify-content: space-between; align-items: center; }
-#section-tractio .trac-footbar img { height: 64px; }
-#section-tractio .trac-footbar a { color: #A1A1A6; cursor: pointer; font-size: 14px; }
-#section-tractio .trac-footer { background: #1C1C1E; border-top: 1px solid rgba(255,255,255,0.06); padding: 64px 0 0; }
-#section-tractio .trac-footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; padding-bottom: 48px; }
-#section-tractio .trac-footer-brand img { height: 52px; margin-bottom: 18px; }
-#section-tractio .trac-footer-brand p { color: #A1A1A6; font-size: 15px; max-width: 320px; }
-#section-tractio .trac-footer-col h4 { color: #F97316; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 18px; }
-#section-tractio .trac-footer-col ul { list-style: none; }
-#section-tractio .trac-footer-col li { margin-bottom: 12px; }
-#section-tractio .trac-footer-col a { color: #A1A1A6; font-size: 15px; cursor: pointer; transition: color .2s; }
-#section-tractio .trac-footer-col a:hover { color: #F97316; }
-#section-tractio .trac-footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding: 24px 0; text-align: center; }
-#section-tractio .trac-footer-bottom p { color: #6E6E73; font-size: 13px; }
-@media (max-width: 768px) {
-  #section-tractio .trac-footer { padding-top: 48px; }
-  #section-tractio .trac-footer-top { grid-template-columns: 1fr; gap: 36px; text-align: center; }
-  #section-tractio .trac-footer-brand p { margin: 0 auto; }
+#section-tractio .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== Buttons ===== */
+#section-tractio .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; transition: transform .18s, background .18s, box-shadow .18s, color .18s; cursor: pointer; border: 2px solid transparent; }
+#section-tractio .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 12px 26px -12px rgba(232,98,42,0.65); }
+#section-tractio .btn-primary:hover { background: var(--accent-dk); transform: translateY(-2px); }
+#section-tractio .btn-outline { background: transparent; border: 2px solid rgba(26,23,21,0.18); color: var(--ink); }
+#section-tractio .btn-outline:hover { border-color: var(--ink); transform: translateY(-2px); }
+#section-tractio .btn-lg { padding: 16px 34px; font-size: 16px; }
+#section-tractio .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ===== Eyebrow label ===== */
+#section-tractio .eyebrow { display: inline-block; color: var(--accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 16px; }
+
+/* ===== Nav ===== */
+#section-tractio .nav { position: sticky; top: 0; z-index: 100; background: rgba(253,248,243,0.86); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); }
+#section-tractio .nav-inner { max-width: 1140px; margin: 0 auto; height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; gap: 24px; }
+#section-tractio .wordmark { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; color: var(--ink); }
+#section-tractio .wordmark .mark { flex-shrink: 0; }
+#section-tractio .nav-links { display: flex; gap: 30px; }
+#section-tractio .nav-links a { color: var(--muted); font-size: 15px; font-weight: 600; transition: color .18s; }
+#section-tractio .nav-links a:hover { color: var(--accent); }
+#section-tractio .nav .btn { padding: 11px 22px; font-size: 14px; }
+#section-tractio .nav-toggle { display: none; }
+@media (max-width: 860px) {
+  #section-tractio .nav-links { display: none; }
 }
-#section-tractio .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 24px; opacity: 0; transition: opacity .25s; }
+
+/* ===== Section scaffolding ===== */
+#section-tractio section { padding: 92px 0; }
+#section-tractio .alt { background: var(--paper-alt); }
+#section-tractio .section-head { max-width: 720px; margin-bottom: 56px; }
+#section-tractio .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+#section-tractio h2 { font-size: clamp(30px, 4.2vw, 46px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; }
+#section-tractio .section-head p { color: var(--muted); font-size: 18px; margin-top: 16px; }
+
+/* ===== Hero ===== */
+#section-tractio .hero { padding: 84px 0 76px; }
+#section-tractio .hero-grid { display: grid; grid-template-columns: 1fr; max-width: 820px; }
+#section-tractio .hero h1 { font-size: clamp(38px, 6vw, 64px); font-weight: 800; line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 22px; }
+#section-tractio .hero h1 .hl { color: var(--accent); }
+#section-tractio .hero p.sub { font-size: clamp(17px, 1.7vw, 20px); color: var(--muted); max-width: 620px; margin-bottom: 32px; }
+#section-tractio .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+#section-tractio .benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+#section-tractio .benefit { display: flex; flex-direction: column; gap: 12px; }
+#section-tractio .benefit .b-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-sf); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+#section-tractio .benefit h4 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+#section-tractio .benefit p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 760px) { #section-tractio .benefits { grid-template-columns: 1fr 1fr; gap: 28px 20px; } }
+
+/* ===== Services ===== */
+#section-tractio .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+#section-tractio .svc-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 40px; box-shadow: var(--shadow-sm); }
+#section-tractio section.alt .svc-card { background: #fff; }
+#section-tractio .svc-icon { width: 54px; height: 54px; border-radius: 14px; background: var(--accent-sf); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 22px; }
+#section-tractio .svc-card h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+#section-tractio .svc-card > p { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
+#section-tractio .check-list { list-style: none; }
+#section-tractio .check-list li { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; font-size: 15.5px; color: var(--ink); }
+#section-tractio .check-list li::before { content: ""; flex-shrink: 0; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: var(--accent-sf); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23E8622A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; }
+@media (max-width: 820px) { #section-tractio .services-grid { grid-template-columns: 1fr; } #section-tractio .svc-card { padding: 32px; } }
+
+/* ===== Pricing ===== */
+#section-tractio .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+#section-tractio .price-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 40px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+#section-tractio .price-card.accented { border: 2px solid var(--accent); box-shadow: var(--shadow); }
+#section-tractio .price-card h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+#section-tractio .price-card .p-sub { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+#section-tractio .price-amount { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 4px; }
+#section-tractio .price-amount .unit { font-size: 16px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+#section-tractio .price-note-sm { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+#section-tractio .price-card .check-list { margin-bottom: 28px; flex: 1; }
+#section-tractio .price-card .btn { width: 100%; }
+#section-tractio .price-foot { color: var(--muted); font-size: 13.5px; margin-top: 16px; text-align: center; }
+/* Build-your-own feature picker (no prices) */
+#section-tractio .picker-intro { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+#section-tractio .pick-list { list-style: none; margin-bottom: 22px; flex: 1; }
+#section-tractio .pick-list li { display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px; border-radius: 10px; cursor: pointer; transition: background .15s, border-color .15s; border: 1px solid var(--line); margin-bottom: 10px; font-size: 15px; }
+#section-tractio .pick-list li:hover { background: var(--accent-sf); }
+#section-tractio .pick-list li.disabled { cursor: default; background: var(--accent-sf); border-color: var(--accent-sf); }
+#section-tractio .pick-check { flex-shrink: 0; width: 20px; height: 20px; border: 2px solid var(--accent); border-radius: 6px; background: transparent; position: relative; margin-top: 1px; transition: background .15s; }
+#section-tractio .pick-list li.checked .pick-check { background: var(--accent); }
+#section-tractio .pick-list li.checked .pick-check::after { content: ''; position: absolute; left: 5px; top: 1px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+#section-tractio .pick-text { flex: 1; line-height: 1.4; font-weight: 600; }
+#section-tractio .pick-tag { display: inline-block; background: var(--accent); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+#section-tractio .pick-hint { color: var(--accent); font-size: 13px; text-align: center; margin-top: 12px; }
+#section-tractio .pick-hint.hidden { display: none; }
+@media (max-width: 820px) { #section-tractio .price-grid { grid-template-columns: 1fr; } #section-tractio .price-card { padding: 32px; } }
+
+/* ===== How it works ===== */
+#section-tractio .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; }
+#section-tractio .steps::before { content: ""; position: absolute; top: 28px; left: 16%; right: 16%; border-top: 2px dashed rgba(232,98,42,0.4); z-index: 0; }
+#section-tractio .step { position: relative; z-index: 1; }
+#section-tractio .step-num { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 0 0 8px var(--paper-alt); }
+#section-tractio .step h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; }
+#section-tractio .step p { color: var(--muted); font-size: 15px; }
+@media (max-width: 760px) { #section-tractio .steps { grid-template-columns: 1fr; gap: 32px; } #section-tractio .steps::before { display: none; } #section-tractio .step-num { box-shadow: 0 0 0 8px var(--paper); } }
+
+/* ===== FAQ ===== */
+#section-tractio .faq-list { max-width: 820px; margin: 0 auto; }
+#section-tractio .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
+#section-tractio .faq-item.open { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+#section-tractio .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px; text-align: left; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+#section-tractio .faq-icon { width: 26px; height: 26px; flex-shrink: 0; color: var(--accent); font-size: 24px; font-weight: 300; line-height: 1; display: flex; align-items: center; justify-content: center; transition: transform .3s; }
+#section-tractio .faq-item.open .faq-icon { transform: rotate(45deg); }
+#section-tractio .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+#section-tractio .faq-a-inner { padding: 0 24px 24px; font-size: 15.5px; line-height: 1.7; color: var(--muted); }
+#section-tractio .faq-a-inner a { color: var(--accent); text-decoration: underline; }
+
+/* ===== Final CTA ===== */
+#section-tractio .cta { background: var(--accent); text-align: center; }
+#section-tractio .cta h2 { color: #fff; max-width: 760px; margin: 0 auto 16px; }
+#section-tractio .cta p { color: rgba(255,255,255,0.9); font-size: 18px; max-width: 600px; margin: 0 auto 32px; }
+#section-tractio .cta .btn { background: var(--ink); color: #fff; box-shadow: none; }
+#section-tractio .cta .btn:hover { background: #000; transform: translateY(-2px); }
+
+/* ===== Footer ===== */
+#section-tractio .footer { background: var(--paper-alt); border-top: 1px solid var(--line); padding: 60px 0 28px; }
+#section-tractio .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-bottom: 40px; }
+#section-tractio .footer-brand p { color: var(--muted); font-size: 15px; max-width: 320px; margin-top: 16px; }
+#section-tractio .footer-col h4 { color: var(--accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; }
+#section-tractio .footer-col ul { list-style: none; }
+#section-tractio .footer-col li { margin-bottom: 11px; }
+#section-tractio .footer-col a { color: var(--muted); font-size: 15px; cursor: pointer; transition: color .18s; }
+#section-tractio .footer-col a:hover { color: var(--accent); }
+#section-tractio .footer-bottom { border-top: 1px solid var(--line); padding-top: 24px; text-align: center; }
+#section-tractio .footer-bottom p { color: var(--muted); font-size: 13px; }
+@media (max-width: 760px) { #section-tractio .footer-top { grid-template-columns: 1fr; gap: 32px; text-align: center; } #section-tractio .footer-brand p { margin: 16px auto 0; } }
+
+/* ===== Modals ===== */
+#section-tractio .modal-overlay { position: fixed; inset: 0; background: rgba(26,23,21,0.45); backdrop-filter: blur(4px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 24px; opacity: 0; transition: opacity .25s; }
 #section-tractio .modal-overlay.open { display: flex; opacity: 1; }
-#section-tractio .modal { background: #2A2A2A; border-top: 4px solid #F97316; border-radius: 12px; width: 100%; max-width: 520px; padding: 36px; position: relative; max-height: 90vh; overflow-y: auto; }
-#section-tractio .modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.05); color: #FFF; font-size: 22px; display: flex; align-items: center; justify-content: center; }
-#section-tractio .modal h3 { font-size: 24px; font-weight: 600; margin-bottom: 8px; }
-#section-tractio .modal-step-num { font-size: 13px; color: #F97316; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 8px; }
-#section-tractio .progress { display: flex; gap: 6px; margin-bottom: 28px; }
-#section-tractio .progress-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; }
-#section-tractio .progress-bar.active { background: #F97316; }
+#section-tractio .modal { background: var(--paper); border-top: 4px solid var(--accent); border-radius: 16px; width: 100%; max-width: 520px; padding: 36px; position: relative; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow); }
+#section-tractio .modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; background: rgba(26,23,21,0.06); color: var(--ink); font-size: 22px; display: flex; align-items: center; justify-content: center; transition: background .18s; }
+#section-tractio .modal-close:hover { background: rgba(26,23,21,0.12); }
+#section-tractio .modal h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+#section-tractio .modal-step-num { font-size: 0.7rem; color: var(--accent); letter-spacing: 0.12em; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+#section-tractio .progress { display: flex; gap: 6px; margin-bottom: 26px; }
+#section-tractio .progress-bar { flex: 1; height: 4px; background: rgba(26,23,21,0.1); border-radius: 2px; }
+#section-tractio .progress-bar.active { background: var(--accent); }
 #section-tractio .form-group { margin-bottom: 18px; }
-#section-tractio .form-group label { display: block; color: #A1A1A6; font-size: 13px; margin-bottom: 8px; font-weight: 500; }
-#section-tractio .form-group input, #section-tractio .form-group select, #section-tractio .form-group textarea { width: 100%; padding: 13px 16px; background: #1C1C1E; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; color: #FFF; font-family: inherit; font-size: 15px; transition: border-color .2s; }
+#section-tractio .form-group label { display: block; color: var(--ink); font-size: 13px; margin-bottom: 8px; font-weight: 600; }
+#section-tractio .form-group input, #section-tractio .form-group select, #section-tractio .form-group textarea { width: 100%; padding: 13px 16px; background: #fff; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font-family: inherit; font-size: 15px; transition: border-color .18s; }
 #section-tractio .form-group textarea { resize: vertical; min-height: 80px; }
-#section-tractio .form-group input:focus, #section-tractio .form-group select:focus, #section-tractio .form-group textarea:focus { outline: none; border-color: #F97316; }
-#section-tractio .form-group .err { color: #ef4444; font-size: 12px; margin-top: 6px; display: none; }
-#section-tractio .form-group.invalid input, #section-tractio .form-group.invalid select { border-color: #ef4444; }
+#section-tractio .form-group input:focus, #section-tractio .form-group select:focus, #section-tractio .form-group textarea:focus { outline: none; border-color: var(--accent); }
+#section-tractio .form-group .err { color: #c0392b; font-size: 12px; margin-top: 6px; display: none; }
+#section-tractio .form-group.invalid input, #section-tractio .form-group.invalid select, #section-tractio .form-group.invalid textarea { border-color: #c0392b; }
 #section-tractio .form-group.invalid .err { display: block; }
-#section-tractio .form-group input[type="date"] { color-scheme: dark; }
 #section-tractio .trac-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-#section-tractio .trac-slot { background: #1C1C1E; border: 1px solid rgba(249,115,22,0.3); color: #A1A1A6; padding: 10px 6px; border-radius: 8px; font-size: 13px; cursor: pointer; transition: all 0.15s; text-align: center; user-select: none; }
-#section-tractio .trac-slot:hover { border-color: #F97316; color: #FFF; }
-#section-tractio .trac-slot.selected { background: #F97316; color: #FFF; border-color: #F97316; }
-#section-tractio .form-group.invalid .trac-slots { outline: 1px solid #ef4444; outline-offset: 4px; border-radius: 8px; }
+#section-tractio .trac-slot { background: #fff; border: 1px solid rgba(232,98,42,0.3); color: var(--muted); padding: 10px 6px; border-radius: 8px; font-size: 13px; cursor: pointer; transition: all .15s; text-align: center; user-select: none; }
+#section-tractio .trac-slot:hover { border-color: var(--accent); color: var(--ink); }
+#section-tractio .trac-slot.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+#section-tractio .form-group.invalid .trac-slots { outline: 1px solid #c0392b; outline-offset: 4px; border-radius: 8px; }
 @media (max-width: 640px) { #section-tractio .trac-slots { grid-template-columns: repeat(3, 1fr); } }
 #section-tractio .modal-actions { display: flex; gap: 12px; margin-top: 8px; }
 #section-tractio .modal-actions .btn { flex: 1; }
 #section-tractio .modal-step { display: none; }
 #section-tractio .modal-step.active { display: block; }
-#section-tractio .form-success, #section-tractio .form-error { display: none; padding: 20px; border-radius: 8px; text-align: center; }
-#section-tractio .form-success { background: rgba(34,197,94,0.1); color: #86efac; border: 1px solid rgba(34,197,94,0.3); }
-#section-tractio .form-error { background: rgba(239,68,68,0.1); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
-#section-tractio .form-error a { color: #F97316; text-decoration: underline; }
-@media (max-width: 900px) {
-  #section-tractio .problem-grid, #section-tractio .solution-grid, #section-tractio .web-included .solution-grid, #section-tractio .steps, #section-tractio .stats, #section-tractio .testimonials, #section-tractio .price-grid { grid-template-columns: 1fr; }
-  #section-tractio .steps::before { display: none; }
-  #section-tractio .price-card.featured { transform: none; }
-}
+#section-tractio .form-success, #section-tractio .form-error { display: none; padding: 20px; border-radius: 10px; text-align: center; }
+#section-tractio .form-success { background: rgba(39,174,96,0.1); color: #1e7a45; border: 1px solid rgba(39,174,96,0.3); }
+#section-tractio .form-error { background: rgba(192,57,43,0.08); color: #a93226; border: 1px solid rgba(192,57,43,0.25); }
+#section-tractio .form-error a { color: var(--accent); text-decoration: underline; }
+#section-tractio .picker-note.hidden { display: none; }
+
 @media (max-width: 768px) {
-  #section-tractio section { padding: 60px 0; }
-  #section-tractio .trac-idbar { padding: 0 16px; }
-  #section-tractio .trac-footbar { padding: 24px 16px; flex-direction: column; gap: 12px; }
+  #section-tractio section { padding: 64px 0; }
+  #section-tractio .hero { padding: 56px 0 48px; }
 }
 </style>
 </head>
 <body>
 <div id="section-tractio">
-  <div class="trac-idbar">
-    <img src="tractio-logo.png" alt="Tractio" />
-  </div>
-  <section class="hero">
-    <canvas id="trac-particles"></canvas>
-    <div class="hero-content">
-      <img src="tractio-logo.png" alt="Tractio" class="hero-logo reveal" />
-      <h1 class="reveal">Tractio Helps Your Business Win More Customers — Two Ways.</h1>
-      <p class="sub reveal">Whether it's the calls you're missing or the customers who can't find you online, we build the system that fixes it. Pick what your business needs.</p>
-      <div class="chooser reveal">
-        <div class="choose-card" onclick="document.querySelector('#phone-agent').scrollIntoView({behavior:'smooth'});">
-          <div class="choose-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg></div>
-          <h3>AI Phone Agent</h3>
-          <p>Never miss a call again. An AI agent answers 24/7, qualifies leads, and books jobs straight onto your calendar.</p>
-          <span class="choose-go">Never miss a call again →</span>
+
+  <!-- ===== Nav ===== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top" aria-label="Tractio home">
+        <svg class="mark" width="30" height="24" viewBox="0 0 30 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 5 H16 L22 5 L18 1 M22 5 L18 9" stroke="#E8622A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M2 12 H20 L26 12 L22 8 M26 12 L22 16" stroke="#E8622A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M2 19 H16 L22 19 L18 15 M22 19 L18 23" stroke="#E8622A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        Tractio
+      </a>
+      <div class="nav-links">
+        <a href="#websites">Websites</a>
+        <a href="#phone-agent">Phone agent</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <button class="btn btn-primary" data-trac-open-quote>Book a free call</button>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-grid">
+        <h1>A website that brings the <span class="hl">work to you</span>.</h1>
+        <p class="sub">Clean, custom, mobile-friendly websites built from scratch for contractors and small local businesses — so customers can find you, trust you, and get in touch.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary btn-lg" data-trac-open-web>Get a website quote</button>
+          <button class="btn btn-outline btn-lg" data-trac-open-quote>Book a free call</button>
         </div>
-        <div class="choose-card" onclick="document.querySelector('#websites').scrollIntoView({behavior:'smooth'});">
-          <div class="choose-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
-          <h3>Website Building</h3>
-          <p>Get found online. A clean, custom, mobile-friendly website — no templates — that makes your business look professional.</p>
-          <span class="choose-go">Get found online →</span>
-        </div>
-      </div>
-      <p class="fineprint reveal">Custom built for your business. No templates. No contracts.</p>
-    </div>
-  </section>
-  <section class="svc-header svc-phone" id="phone-agent">
-    <div class="container">
-      <span class="svc-eyebrow reveal">Service 01 — AI Phone Agent</span>
-      <h2 class="reveal">Never Miss a Call Again.</h2>
-      <p class="reveal">A custom AI phone agent that answers every call 24/7, qualifies leads, books jobs onto your calendar, and flags emergencies in real time.</p>
-    </div>
-  </section>
-  <section class="problem">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="label">The Problem</span>
-        <h2>Every Missed Call is a Missed Customer.</h2>
-      </div>
-      <div class="problem-grid">
-        <div class="problem-card reveal"><h3>Missed Calls</h3><p>You cannot answer every call. Every unanswered phone is a lead going straight to your competitor.</p></div>
-        <div class="problem-card reveal"><h3>Slow Follow-Up</h3><p>Leads go cold in under 5 minutes. By the time you call back they have already moved on.</p></div>
-        <div class="problem-card reveal"><h3>Manual Everything</h3><p>You spend hours every week on tasks that should run automatically — follow-ups, scheduling, reminders.</p></div>
-      </div>
-    </div>
-  </section>
-  <section class="solution">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="label">The Solution</span>
-        <h2>Your AI Phone Agent.</h2>
-      </div>
-      <div class="solution-grid">
-        <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg></div><h3>Answers Every Call. 24/7.</h3><p>Your AI agent picks up every time — day, night, weekends, holidays. Never miss a lead, even after hours.</p></div>
-        <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg></div><h3>Qualifies &amp; Books Automatically</h3><p>Asks the right questions, qualifies the caller, and books the job straight onto your calendar — no human in the loop.</p></div>
-        <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-7h3v5z"/><path d="M3 19a2 2 0 0 0 2 2h1v-7H3v5z"/></svg></div><h3>After-Hours Overflow Capture</h3><p>When you can't pick up — on a roof, in a truck, asleep — your AI agent captures the caller's info and notifies you so nothing falls through the cracks.</p></div>
-        <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><h3>Emergency Triage</h3><p>Detects urgent calls — like no heat, a water leak, or any job a customer flags as an emergency — and alerts you in real time. Routine calls get booked into the schedule.</p></div>
-      </div>
-    </div>
-  </section>
-  <section class="how">
-    <div class="container">
-      <div class="section-head reveal"><span class="label">How It Works</span><h2>Up and Running in 7 Days.</h2></div>
-      <div class="steps">
-        <div class="step reveal"><div class="step-num">1</div><h3>Free Strategy Call</h3><p>We learn your business, your leads, and your biggest bottlenecks. We map out exactly what to automate first.</p></div>
-        <div class="step reveal"><div class="step-num">2</div><h3>We Build Everything</h3><p>We build your custom AI system in 5-7 days. You see it before it goes live. You approve everything.</p></div>
-        <div class="step reveal"><div class="step-num">3</div><h3>Your Business Runs Itself</h3><p>Flip the switch and watch leads get responded to, followed up, and booked — automatically.</p></div>
-      </div>
-    </div>
-  </section>
-  <section class="results">
-    <div class="container">
-      <div class="section-head reveal"><span class="label">What You Get</span><h2>What Happens When Tractio Takes Over.</h2></div>
-      <div class="stats">
-        <div class="stat-card reveal"><div class="stat-num">24/7</div><h3>Every Call Answered</h3><p>Your AI agent picks up every time. No voicemail. No missed leads.</p></div>
-        <div class="stat-card reveal"><div class="stat-num">Auto</div><h3>Hands-Off Booking</h3><p>Qualified callers get booked straight onto your calendar without you lifting a finger.</p></div>
-        <div class="stat-card reveal"><div class="stat-num">Flagged</div><h3>Emergencies Caught</h3><p>Urgent jobs are flagged to you the moment they come in, so emergencies never sit in voicemail.</p></div>
-      </div>
-    </div>
-  </section>
-  <section class="pricing">
-    <div class="container">
-      <div class="section-head reveal"><span class="label">Services & Pricing</span><h2>Choose Your System.</h2></div>
-      <div class="price-grid">
-        <div class="price-card reveal">
-          <h3>Tractio Core</h3>
-          <div class="price-amount">$497 setup + $297/mo</div>
-          <p class="price-sub">24/7 AI call handling. Built lean.</p>
-          <ul class="price-features"><li>AI phone agent answers every call 24/7</li><li>Lead qualification</li><li>Appointment booking onto your calendar</li><li>After-hours overflow capture + caller notifications</li><li>Owner notification on every booking</li></ul>
-          <button class="btn btn-orange-outline" data-trac-open-quote>Get Started</button>
-        </div>
-        <div class="price-card featured reveal">
-          <span class="popular-badge">MOST POPULAR</span>
-          <h3>Tractio Pro</h3>
-          <div class="price-amount">$997 setup + $497/mo</div>
-          <p class="price-sub">Full call handling plus real-time emergency triage.</p>
-          <ul class="price-features"><li>Everything in Tractio Core</li><li>Emergency triage — detects urgent calls (no heat, no AC, water leak) and flags them to you in real time</li><li>Instant owner routing for urgent jobs</li><li>Custom call scripts you approve before launch</li></ul>
-          <button class="btn btn-primary" data-trac-open-quote>Get Started</button>
-        </div>
-        <div class="build-card reveal" id="trac-build-card">
-          <h3>Build Your Own</h3>
-          <p class="build-sub">Pick exactly what you need. Pricing updates live.</p>
-          <ul class="build-feature-list" id="trac-build-list">
-            <li class="checked disabled" data-required="true" data-setup="397" data-mo="197" data-name="AI phone agent — answers calls 24/7">
-              <span class="build-checkbox"></span>
-              <span class="build-feature-text">AI phone agent — answers calls 24/7<span class="build-required-tag">REQUIRED</span><span class="build-feature-price">$397 setup + $197/mo</span></span>
-            </li>
-            <li data-setup="150" data-mo="75" data-name="Lead qualification + appointment booking">
-              <span class="build-checkbox"></span>
-              <span class="build-feature-text">Lead qualification + appointment booking<span class="build-feature-price">$150 setup + $75/mo</span></span>
-            </li>
-            <li data-setup="150" data-mo="75" data-name="After-hours / overflow capture">
-              <span class="build-checkbox"></span>
-              <span class="build-feature-text">After-hours / overflow capture<span class="build-feature-price">$150 setup + $75/mo</span></span>
-            </li>
-            <li data-setup="300" data-mo="150" data-name="Emergency triage (urgent-call detection + routing)">
-              <span class="build-checkbox"></span>
-              <span class="build-feature-text">Emergency triage (urgent-call detection + routing)<span class="build-feature-price">$300 setup + $150/mo</span></span>
-            </li>
-          </ul>
-          <div class="build-total">
-            <div class="build-total-label">Your Total</div>
-            <div class="build-total-amount"><span class="accent" id="trac-build-setup">$397</span> setup + <span class="accent" id="trac-build-mo">$197</span>/mo</div>
+        <div class="benefits">
+          <div class="benefit">
+            <div class="b-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+            <h4>Custom-built</h4>
+            <p>Made for your business, not a template.</p>
           </div>
-          <button class="btn btn-primary" id="trac-build-submit" type="button">Get Started</button>
-          <p class="build-hint" id="trac-build-hint">Select at least one automation to continue.</p>
+          <div class="benefit">
+            <div class="b-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg></div>
+            <h4>Mobile-friendly</h4>
+            <p>Fast and sharp on every phone.</p>
+          </div>
+          <div class="benefit">
+            <div class="b-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+            <h4>Found online</h4>
+            <p>Built so customers can find you.</p>
+          </div>
+          <div class="benefit">
+            <div class="b-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <h4>Live in days</h4>
+            <p>From first chat to launch, fast.</p>
+          </div>
         </div>
       </div>
-      <p class="pricing-foot reveal">Setup is one-time. Cancel anytime.</p>
     </div>
   </section>
-  <section class="svc-header svc-web" id="websites">
+
+  <!-- ===== Services ===== -->
+  <section class="alt" id="websites">
     <div class="container">
-      <span class="svc-eyebrow reveal">Service 02 — Website Building</span>
-      <h2 class="reveal">Get Found Online.</h2>
-      <p class="reveal">A clean, custom, mobile-friendly website — built from scratch, no templates — that makes your small business look professional and brings customers to your door.</p>
-    </div>
-  </section>
-  <section class="web-problem">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="label">The Problem</span>
-        <h2>No Website? You're Invisible to Customers Searching for You.</h2>
+      <div class="section-head">
+        <span class="eyebrow">What I build</span>
+        <h2>Two ways to get more customers.</h2>
+        <p>Pick what your business needs — a website that gets you found, a phone agent that never misses a call, or both.</p>
       </div>
-      <div class="problem-grid">
-        <div class="problem-card reveal"><h3>They Can't Find You</h3><p>Customers search online before they buy. If you don't show up, they land on a competitor who does — and you never even knew they were looking.</p></div>
-        <div class="problem-card reveal"><h3>You Look Less Legit</h3><p>No website — or an outdated one — makes even a great business look small or unreliable. First impressions happen before anyone calls.</p></div>
-        <div class="problem-card reveal"><h3>Templates Fall Flat</h3><p>Cookie-cutter drag-and-drop sites look generic, load slowly, and break on phones — where most of your customers actually are.</p></div>
-      </div>
-    </div>
-  </section>
-  <section class="web-solution">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="label">The Solution</span>
-        <h2>A Custom Website Built to Win Customers.</h2>
-      </div>
-      <div class="solution-grid">
-        <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><h3>Custom Designed for You</h3><p>Built from scratch around your brand and your business — not a template everyone else is using. A site that actually looks like you.</p></div>
-        <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg></div><h3>Mobile-Friendly &amp; Fast</h3><p>Looks sharp and loads fast on every phone, tablet, and desktop — because that's where your customers are searching from.</p></div>
-        <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3>Built to Get Found</h3><p>Clean structure and clear pages so customers searching for what you offer actually land on you — and know how to reach you.</p></div>
-        <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h3>Turns Visitors Into Leads</h3><p>Clear calls to action, contact buttons, and layout that guides visitors to book, call, or message you — not just browse and bounce.</p></div>
-      </div>
-    </div>
-  </section>
-  <section class="web-how">
-    <div class="container">
-      <div class="section-head reveal"><span class="label">How It Works</span><h2>From First Chat to Live in Days.</h2></div>
-      <div class="steps">
-        <div class="step reveal"><div class="step-num">1</div><h3>We Learn Your Business</h3><p>A quick call to understand what you do, who you serve, and what you want your site to say about you.</p></div>
-        <div class="step reveal"><div class="step-num">2</div><h3>We Build Your Site</h3><p>We design and build your custom website from scratch. You review it and request changes before it goes live.</p></div>
-        <div class="step reveal"><div class="step-num">3</div><h3>You Go Live</h3><p>We launch your site and hand it over. Customers searching for you can finally find you — and reach you.</p></div>
-      </div>
-    </div>
-  </section>
-  <section class="web-included">
-    <div class="container">
-      <div class="section-head reveal"><span class="label">What's Included</span><h2>Everything You Need to Get Online.</h2></div>
-      <div class="solution-grid">
-        <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><h3>A Custom Website</h3><p>A clean, custom, mobile-friendly website built from scratch around your business — no cookie-cutter templates.</p></div>
-        <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg></div><h3>A Simple Logo Included</h3><p>A simple logo is included to get you looking sharp — or we'll use the logo you already have if you've got one.</p></div>
-        <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>We Bring Your Content to Life</h3><p>You provide your own text, photos, and business info — we bring it to life on the page and help polish and organize it.</p></div>
-      </div>
-    </div>
-  </section>
-  <section class="web-pricing">
-    <div class="container">
-      <div class="section-head reveal"><span class="label">Website Pricing</span><h2>One Custom Site. Simple Pricing.</h2></div>
-      <div class="web-card reveal">
-        <h3>Custom Website</h3>
-        <div class="price-amount">Starting at $500</div>
-        <p class="price-sub">Built for your business, not a template.</p>
-        <ul class="price-features">
-          <li>Clean, custom, mobile-friendly website</li>
-          <li>Simple logo included — or we use yours</li>
-          <li>You provide text &amp; photos; we bring it to life</li>
-          <li>We help polish and organize your content</li>
-        </ul>
-        <button class="btn btn-primary" data-trac-open-web>Get a Website Quote</button>
-        <p class="web-note">Need changes later? Small updates are $25 (text, photos, hours); bigger changes like new pages or features are $50.</p>
-      </div>
-    </div>
-  </section>
-  <section class="faq">
-    <div class="container">
-      <div class="section-head reveal"><span class="label">FAQ</span><h2>Common Questions.</h2></div>
-      <div class="faq-list">
-        <div class="faq-item reveal"><button class="faq-q">What exactly does Tractio build for my business?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">We build you a custom AI phone agent that answers every call 24/7, qualifies the caller, books the job straight onto your calendar, and captures after-hours callers so nothing falls through the cracks. On Tractio Pro, it also detects urgent calls your customers flag as emergencies and flags them to you in real time so you can act on emergencies the moment they come in. It connects to your existing phone number and calendar so your operation runs exactly the same, except now every call is answered and qualified.</div></div></div>
-        <div class="faq-item reveal"><button class="faq-q">How long does setup take?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Most businesses are live in 5-7 days, or even sooner. We start with a free strategy call, map your workflow, build everything in the background, and walk you through it before flipping the switch. You approve every script and message before it ever goes out.</div></div></div>
-        <div class="faq-item reveal"><button class="faq-q">Do I need to be tech-savvy to use it?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Not at all. Tractio is built for busy owners who would rather be out on the job than learning new software. The dashboard works on your phone, we handle all the technical setup, and we are one text away whenever you need anything.</div></div></div>
-        <div class="faq-item reveal"><button class="faq-q">What businesses is Tractio built for?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Any business where every missed call or slow follow-up is real money on the table. If you rely on inbound leads and need fast, consistent follow-up to win work, Tractio is built for you.</div></div></div>
-        <div class="faq-item reveal"><button class="faq-q">What happens if I want to cancel?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Cancel anytime — no long-term contracts and no cancellation fees. Just send us a message and we will wind your system down at the end of your current billing cycle.</div></div></div>
-        <div class="faq-item reveal"><button class="faq-q">Do you build websites too?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Yes — alongside the AI phone agent, we build clean, custom, mobile-friendly websites for small local businesses, starting at $500. No cookie-cutter templates — just a site built from scratch that makes your business look professional and helps customers find you.</div></div></div>
-        <div class="faq-item reveal"><button class="faq-q">What's included in a website?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">A custom, mobile-friendly website, a simple logo included (or we use the one you already have), and we build the whole thing from the text, photos, and business info you provide.</div></div></div>
-        <div class="faq-item reveal"><button class="faq-q">Do I need to provide my own content for the website?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Yes — you provide your text, photos, and business info, and we bring it to life on the page. We'll help polish and organize everything so it looks its best. You can email any photos you want on the site to hello.tractio@gmail.com.</div></div></div>
-        <div class="faq-item reveal"><button class="faq-q">What if I need changes to my website later?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Small updates are $25 (text, photos, hours) and bigger changes like new pages or features are $50. Anytime you want a change, just email us at <a href="mailto:hello.tractio@gmail.com" style="color:#F97316;text-decoration:underline">hello.tractio@gmail.com</a> and we'll take care of it.</div></div></div>
-        <div class="faq-item reveal"><button class="faq-q">What counts as a small change vs. a big change?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Small changes ($25) are quick edits — updating text, swapping a photo, changing your hours or phone number, or fixing a typo. Big changes ($50) are bigger work — adding a new page or section, layout changes, or new features. Anything larger than that is quoted separately.</div></div></div>
-        <div class="faq-item reveal"><button class="faq-q">Do you buy the domain and host the website?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">You buy the domain — usually $10-15 a year — so it's registered in your name and belongs to you permanently. It's the one thing I want you to own outright.<br><br>Hosting I take care of, and it costs you nothing. No monthly fees, no accounts to set up, no passwords to share.<br><br>Once you've bought the domain, I'll send you two settings to paste into your registrar. That's the only technical thing you'll touch — everything else is on me.<br><br>And if you ever decide to go a different direction, I'll hand over your site files and help you point your domain elsewhere, free of charge. Nothing is locked to me.</div></div></div>
-      </div>
-    </div>
-  </section>
-  <section class="final-cta">
-    <div class="container">
-      <h2 class="reveal">Stop Losing Customers to Businesses That Move Faster.</h2>
-      <p class="reveal">Whether you need calls answered or a website that gets you found, we'll build it — in days, not weeks.</p>
-      <button class="btn btn-dark reveal" data-trac-open-quote>Book a Free Call</button>
-    </div>
-  </section>
-  <footer class="trac-footer">
-    <div class="container">
-      <div class="trac-footer-top">
-        <div class="trac-footer-brand">
-          <img src="tractio-logo.png" alt="Tractio" />
-        </div>
-        <div class="trac-footer-col">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a onclick="document.querySelector('#phone-agent').scrollIntoView({behavior:'smooth'});">AI Phone Agent</a></li>
-            <li><a onclick="document.querySelector('#websites').scrollIntoView({behavior:'smooth'});">Website Building</a></li>
-            <li><a data-trac-open-quote>Book a Call</a></li>
+      <div class="services-grid">
+        <div class="svc-card">
+          <div class="svc-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <h3>Custom websites</h3>
+          <p>A clean, custom, mobile-friendly site built from scratch around your business — one that makes you look professional and turns visitors into calls.</p>
+          <ul class="check-list">
+            <li>Custom-designed for your business — no templates</li>
+            <li>Mobile-friendly and fast on every device</li>
+            <li>Clean structure so customers can find you</li>
+            <li>Simple logo included, or I use the one you have</li>
+            <li>Clear calls to action that turn visitors into leads</li>
           </ul>
         </div>
-        <div class="trac-footer-col">
+        <div class="svc-card" id="phone-agent">
+          <div class="svc-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg></div>
+          <h3>AI phone agent</h3>
+          <p>An AI agent that answers every call for your business, qualifies the caller, and books the job — so a missed call never means a missed customer.</p>
+          <ul class="check-list">
+            <li>Answers every call, 24/7 — day, night, and weekends</li>
+            <li>Qualifies leads by asking the right questions</li>
+            <li>Books jobs straight onto your calendar</li>
+            <li>Captures after-hours callers so nothing slips through</li>
+            <li>Flags urgent emergency calls to you in real time</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Pricing ===== -->
+  <section class="alt" id="pricing">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Pricing</span>
+        <h2>Simple, honest pricing.</h2>
+      </div>
+      <div class="price-grid">
+        <div class="price-card accented">
+          <h3>Custom website</h3>
+          <p class="p-sub">Built for your business, not a template.</p>
+          <div class="price-amount">$500 <span class="unit">one-time</span></div>
+          <p class="price-note-sm">Changes later: $25 small (text, photos, hours) · $50 large (new page or section).</p>
+          <ul class="check-list">
+            <li>Clean, custom, mobile-friendly website</li>
+            <li>Simple logo included — or I use yours</li>
+            <li>You provide the text and photos; I bring it to life</li>
+            <li>You own your domain (~$12/yr, in your name)</li>
+            <li>I host it — free to you, no monthly fees</li>
+          </ul>
+          <button class="btn btn-primary" data-trac-open-web>Get a website quote</button>
+        </div>
+        <div class="price-card" id="trac-build-card">
+          <h3>AI phone agent</h3>
+          <p class="p-sub">Pick the capabilities you need — pricing is custom to your business.</p>
+          <p class="picker-intro">Build your phone agent:</p>
+          <ul class="pick-list" id="trac-build-list">
+            <li class="checked disabled" data-required="true" data-name="AI phone agent — answers calls 24/7">
+              <span class="pick-check"></span>
+              <span class="pick-text">Answers every call, 24/7<span class="pick-tag">INCLUDED</span></span>
+            </li>
+            <li data-name="Lead qualification + appointment booking">
+              <span class="pick-check"></span>
+              <span class="pick-text">Lead qualification + appointment booking</span>
+            </li>
+            <li data-name="After-hours / overflow capture">
+              <span class="pick-check"></span>
+              <span class="pick-text">After-hours / overflow capture</span>
+            </li>
+            <li data-name="Emergency triage (urgent-call detection + routing)">
+              <span class="pick-check"></span>
+              <span class="pick-text">Emergency triage — urgent-call detection + routing</span>
+            </li>
+          </ul>
+          <button class="btn btn-primary" id="trac-build-submit" type="button">Get a quote</button>
+          <p class="pick-hint" id="trac-build-hint">Select at least one capability to continue.</p>
+        </div>
+      </div>
+      <p class="price-foot">No templates. No contracts. You own your domain — I handle the rest.</p>
+    </div>
+  </section>
+
+  <!-- ===== How it works ===== -->
+  <section id="how">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">How it works</span>
+        <h2>From first chat to live in days.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>We talk</h3>
+          <p>A quick, free call to understand your business, who you serve, and what you want your site or agent to do.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>I build it</h3>
+          <p>I design and build everything from scratch. You review it and request changes before anything goes live.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>You go live</h3>
+          <p>I launch it and hand it over. Customers can finally find you, trust you, and reach you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="alt" id="faq">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">FAQ</span>
+        <h2>Common questions.</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item"><button class="faq-q">What exactly does Tractio build for my business?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Two things. A clean, custom, mobile-friendly website built from scratch so customers can find you and reach you — and an AI phone agent that answers every call 24/7, qualifies the caller, books the job onto your calendar, captures after-hours callers, and flags urgent emergency calls to you in real time. The phone agent connects to your existing phone number and calendar, so your operation runs exactly the same — except now every call is answered.</div></div></div>
+        <div class="faq-item"><button class="faq-q">How long does setup take?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Most projects go live in just a few days. We start with a free call, map out what you need, and I build everything in the background. You review and approve everything before it goes live.</div></div></div>
+        <div class="faq-item"><button class="faq-q">Do I need to be tech-savvy?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Not at all. This is built for busy owners who would rather be out on the job than learning new software. I handle all the technical setup, and I'm one message away whenever you need anything.</div></div></div>
+        <div class="faq-item"><button class="faq-q">What businesses is this built for?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Contractors and small local businesses — anyone where a missing website or a missed call is real money on the table. If you rely on customers finding you and getting in touch, this is built for you.</div></div></div>
+        <div class="faq-item"><button class="faq-q">How much does the phone agent cost?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Pricing depends on which capabilities you need, so it's quoted per business. Pick the capabilities that fit in the pricing section and hit "Get a quote," or book a free call and we'll work out exactly what makes sense for you. No long-term contracts.</div></div></div>
+        <div class="faq-item"><button class="faq-q">Do you build websites too?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Yes — websites are the core of what I do. Clean, custom, mobile-friendly sites for small local businesses, $500 one-time. No cookie-cutter templates — just a site built from scratch that makes your business look professional and helps customers find you.</div></div></div>
+        <div class="faq-item"><button class="faq-q">What's included in a website?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">A custom, mobile-friendly website, a simple logo included (or I use the one you already have), and I build the whole thing from the text, photos, and business info you provide.</div></div></div>
+        <div class="faq-item"><button class="faq-q">Do I need to provide my own content?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Yes — you provide your text, photos, and business info, and I bring it to life on the page. I'll help polish and organize everything so it looks its best. You can email any photos you want on the site to hello.tractio@gmail.com.</div></div></div>
+        <div class="faq-item"><button class="faq-q">What if I need changes later?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Small updates are $25 (text, photos, hours) and bigger changes like a new page or section are $50. Anytime you want a change, just email me at <a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a> and I'll take care of it.</div></div></div>
+        <div class="faq-item"><button class="faq-q">Do you buy the domain and host the website?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">You buy the domain — usually $10-15 a year — so it's registered in your name and belongs to you permanently. It's the one thing I want you to own outright.<br><br>Hosting I take care of, and it costs you nothing. No monthly fees, no accounts to set up, no passwords to share.<br><br>Once you've bought the domain, I'll send you two settings to paste into your registrar. That's the only technical thing you'll touch — everything else is on me.<br><br>And if you ever decide to go a different direction, I'll hand over your site files and help you point your domain elsewhere, free of charge. Nothing is locked to me.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Final CTA ===== -->
+  <section class="cta">
+    <div class="container">
+      <h2>Ready to get found and get the work?</h2>
+      <p>Whether you need a website or a phone agent that never misses a call, I'll build it — in days, not weeks.</p>
+      <button class="btn btn-lg" data-trac-open-quote>Book a free call</button>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="wordmark" href="#top" aria-label="Tractio home">
+            <svg class="mark" width="30" height="24" viewBox="0 0 30 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2 5 H16 L22 5 L18 1 M22 5 L18 9" stroke="#E8622A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M2 12 H20 L26 12 L22 8 M26 12 L22 16" stroke="#E8622A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M2 19 H16 L22 19 L18 15 M22 19 L18 23" stroke="#E8622A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            Tractio
+          </a>
+          <p>Custom websites and AI phone agents for contractors and small local businesses.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="#websites">Websites</a></li>
+            <li><a href="#phone-agent">Phone agent</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a data-trac-open-quote>Book a call</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
           <h4>Email</h4>
           <ul>
             <li><a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a></li>
           </ul>
         </div>
       </div>
-      <div class="trac-footer-bottom">
+      <div class="footer-bottom">
         <p>© 2026 Tractio. All rights reserved.</p>
       </div>
     </div>
   </footer>
+
+  <!-- ===== Quote / booking modal ===== -->
   <div class="modal-overlay" id="trac-quoteModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true">
       <button class="modal-close" id="trac-modalClose" aria-label="Close">×</button>
@@ -503,27 +461,27 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
           <div class="progress-bar" data-step="3"></div>
         </div>
         <div class="modal-step active" data-step="1">
-          <div class="modal-step-num">STEP 1 OF 3</div>
-          <h3>Your Business</h3>
-          <p style="color:#A1A1A6;margin-bottom:24px;font-size:14px">Tell us a bit about your operation.</p>
-          <div class="form-group"><label>Business Name</label><input type="text" name="businessName" required /><div class="err">Please enter your business name.</div></div>
-          <div class="form-group"><label>Business Type</label><select name="businessType" required><option value="">Select one</option><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Landscaping</option><option>Roofing</option><option>Real Estate</option><option>Other</option></select><div class="err">Please select your business type.</div></div>
+          <div class="modal-step-num">Step 1 of 3</div>
+          <h3>Your business</h3>
+          <p style="color:var(--muted);margin-bottom:24px;font-size:14px">Tell me a bit about your operation.</p>
+          <div class="form-group"><label>Business name</label><input type="text" name="businessName" required /><div class="err">Please enter your business name.</div></div>
+          <div class="form-group"><label>Business type</label><select name="businessType" required><option value="">Select one</option><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Landscaping</option><option>Roofing</option><option>Real Estate</option><option>Other</option></select><div class="err">Please select your business type.</div></div>
           <div class="modal-actions"><button type="button" class="btn btn-primary" data-next="2">Next →</button></div>
         </div>
         <div class="modal-step" data-step="2">
-          <div class="modal-step-num">STEP 2 OF 3</div>
-          <h3>Your Contact Info</h3>
-          <p style="color:#A1A1A6;margin-bottom:24px;font-size:14px">So we can confirm your Zoom call invite.</p>
-          <div class="form-group"><label>First Name</label><input type="text" name="firstName" required /><div class="err">Please enter your first name.</div></div>
-          <div class="form-group"><label>Last Name</label><input type="text" name="lastName" required /><div class="err">Please enter your last name.</div></div>
+          <div class="modal-step-num">Step 2 of 3</div>
+          <h3>Your contact info</h3>
+          <p style="color:var(--muted);margin-bottom:24px;font-size:14px">So I can confirm your call invite.</p>
+          <div class="form-group"><label>First name</label><input type="text" name="firstName" required /><div class="err">Please enter your first name.</div></div>
+          <div class="form-group"><label>Last name</label><input type="text" name="lastName" required /><div class="err">Please enter your last name.</div></div>
           <div class="form-group"><label>Email</label><input type="email" name="email" required /><div class="err">Please enter a valid email.</div></div>
-          <div class="form-group"><label>Phone Number</label><input type="tel" name="phone" required /><div class="err">Please enter a valid phone number.</div></div>
-          <div class="modal-actions"><button type="button" class="btn btn-orange-outline" data-back="1">← Back</button><button type="button" class="btn btn-primary" data-next="3">Next →</button></div>
+          <div class="form-group"><label>Phone number</label><input type="tel" name="phone" required /><div class="err">Please enter a valid phone number.</div></div>
+          <div class="modal-actions"><button type="button" class="btn btn-outline" data-back="1">← Back</button><button type="button" class="btn btn-primary" data-next="3">Next →</button></div>
         </div>
         <div class="modal-step" data-step="3">
-          <div class="modal-step-num">STEP 3 OF 3</div>
-          <h3>Book an Intro Call</h3>
-          <p style="color:#A1A1A6;margin-bottom:24px;font-size:14px">15 minutes with us. Pick a day and time that works for you — we'll send the Zoom link to the email you entered.</p>
+          <div class="modal-step-num">Step 3 of 3</div>
+          <h3>Book an intro call</h3>
+          <p style="color:var(--muted);margin-bottom:24px;font-size:14px">15 minutes. Pick a day and time that works for you — I'll send the link to the email you entered.</p>
           <div class="form-group"><label>Pick a date</label><input type="date" name="date" id="trac-callDate" required /><div class="err">Please pick a date.</div></div>
           <div class="form-group">
             <label>Pick a time (your local time)</label>
@@ -548,28 +506,30 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
             <input type="hidden" name="time" id="trac-callTime" required />
             <div class="err">Please pick a time slot.</div>
           </div>
-          <div class="form-group"><label>Anything we should know? <span style="color:#6E6E73;font-weight:400">(optional)</span></label><textarea name="notes" rows="3" placeholder="Context, questions, or anything else you'd like us to know before the call."></textarea></div>
-          <div class="form-group"><div class="cf-turnstile" data-sitekey="0x4AAAAAADXTTH75JvNuRpdN" data-theme="dark"></div></div>
-          <div class="modal-actions"><button type="button" class="btn btn-orange-outline" data-back="2">← Back</button><button type="submit" class="btn btn-primary">Confirm Booking</button></div>
+          <div class="form-group"><label>Anything I should know? <span style="color:var(--muted);font-weight:400">(optional)</span></label><textarea name="notes" rows="3" placeholder="Context, questions, or anything else you'd like me to know before the call."></textarea></div>
+          <div class="form-group"><div class="cf-turnstile" data-sitekey="0x4AAAAAADXTTH75JvNuRpdN"></div></div>
+          <div class="modal-actions"><button type="button" class="btn btn-outline" data-back="2">← Back</button><button type="submit" class="btn btn-primary">Confirm booking</button></div>
         </div>
-        <div class="form-success" id="trac-formSuccess"><strong>You're booked!</strong><br>Your intro call is confirmed. We'll send the Zoom link to your email shortly.</div>
-        <div class="form-error" id="trac-formError">Something went wrong. Please email us directly at <a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a>.</div>
+        <div class="form-success" id="trac-formSuccess"><strong>You're booked!</strong><br>Your intro call is confirmed. I'll send the link to your email shortly.</div>
+        <div class="form-error" id="trac-formError">Something went wrong. Please email me directly at <a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a>.</div>
       </form>
     </div>
   </div>
+
+  <!-- ===== Website request modal ===== -->
   <div class="modal-overlay" id="trac-webModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true">
       <button class="modal-close" id="trac-webModalClose" aria-label="Close">×</button>
       <form id="trac-webForm" novalidate>
         <input type="hidden" name="service" value="Website" />
-        <div class="modal-step-num">WEBSITE REQUEST</div>
-        <h3>Tell Us About Your Website</h3>
-        <p style="color:#A1A1A6;margin-bottom:24px;font-size:14px">Share the details and we'll get back to you with a quote. No call required.</p>
-        <div class="form-group"><label>First Name</label><input type="text" name="firstName" required /><div class="err">Please enter your first name.</div></div>
-        <div class="form-group"><label>Last Name</label><input type="text" name="lastName" required /><div class="err">Please enter your last name.</div></div>
+        <div class="modal-step-num">Website request</div>
+        <h3>Tell me about your website</h3>
+        <p style="color:var(--muted);margin-bottom:24px;font-size:14px">Share the details and I'll get back to you with a quote. No call required.</p>
+        <div class="form-group"><label>First name</label><input type="text" name="firstName" required /><div class="err">Please enter your first name.</div></div>
+        <div class="form-group"><label>Last name</label><input type="text" name="lastName" required /><div class="err">Please enter your last name.</div></div>
         <div class="form-group"><label>Email</label><input type="email" name="email" required /><div class="err">Please enter a valid email.</div></div>
-        <div class="form-group"><label>Phone Number</label><input type="tel" name="phone" required /><div class="err">Please enter a valid phone number.</div></div>
-        <div class="form-group"><label>Business Name</label><input type="text" name="businessName" required /><div class="err">Please enter your business name.</div></div>
+        <div class="form-group"><label>Phone number</label><input type="tel" name="phone" required /><div class="err">Please enter a valid phone number.</div></div>
+        <div class="form-group"><label>Business name</label><input type="text" name="businessName" required /><div class="err">Please enter your business name.</div></div>
         <div class="form-group">
           <label>Do you have a logo?</label>
           <select name="has_logo" required>
@@ -577,55 +537,34 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
             <option value="Yes">Yes</option>
             <option value="No">No</option>
           </select>
-          <div class="err">Please let us know if you have a logo.</div>
+          <div class="err">Please let me know if you have a logo.</div>
         </div>
-        <p class="web-logo-note hidden" id="trac-webLogoNote" style="color:#A1A1A6;margin-bottom:20px;font-size:13px;line-height:1.6">Great — I'll email you after you submit so you can send it over. Any format works (JPEG, PNG, even a photo of your truck or sign).</p>
-        <div class="form-group"><label>Describe what you want your website to include</label><textarea name="websiteDetails" rows="5" placeholder="Services, pages, style, colors, examples of sites you like — anything you want on your site." required></textarea><div class="err">Please tell us a bit about what you want.</div></div>
-        <p style="color:#A1A1A6;margin-bottom:20px;font-size:13px;line-height:1.6">Have photos you'd like on your site? Email them to <a href="mailto:hello.tractio@gmail.com" style="color:#F97316;text-decoration:underline">hello.tractio@gmail.com</a> and we'll add them in.</p>
-        <div class="form-group"><div class="cf-turnstile" data-sitekey="0x4AAAAAADXTTH75JvNuRpdN" data-theme="dark"></div></div>
-        <div class="modal-actions"><button type="submit" class="btn btn-primary">Send Website Request</button></div>
-        <div class="form-success" id="trac-webSuccess" role="status" tabindex="-1"><strong>Thanks — I've got your info.</strong><br>I'll review your details and send an invoice to your email within 24 hours. Once the $250 deposit is paid, I'll start building your site.<div class="modal-actions"><button type="button" class="btn btn-primary" id="trac-webSuccessClose">Close</button></div></div>
-        <div class="form-error" id="trac-webError">Something went wrong. Please email us directly at <a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a>.</div>
+        <p class="picker-note hidden" id="trac-webLogoNote" style="color:var(--muted);margin-bottom:20px;font-size:13px;line-height:1.6">Great — I'll email you after you submit so you can send it over. Any format works (JPEG, PNG, even a photo of your truck or sign).</p>
+        <div class="form-group"><label>Describe what you want your website to include</label><textarea name="websiteDetails" rows="5" placeholder="Services, pages, style, colors, examples of sites you like — anything you want on your site." required></textarea><div class="err">Please tell me a bit about what you want.</div></div>
+        <p style="color:var(--muted);margin-bottom:20px;font-size:13px;line-height:1.6">Have photos you'd like on your site? Email them to <a href="mailto:hello.tractio@gmail.com" style="color:var(--accent);text-decoration:underline">hello.tractio@gmail.com</a> and I'll add them in.</p>
+        <div class="form-group"><div class="cf-turnstile" data-sitekey="0x4AAAAAADXTTH75JvNuRpdN"></div></div>
+        <div class="modal-actions"><button type="submit" class="btn btn-primary">Send website request</button></div>
+        <div class="form-success" id="trac-webSuccess" role="status" tabindex="-1"><strong>Thanks — I've got your info.</strong><br>I'll review your details and email you a quote within 24 hours.<div class="modal-actions"><button type="button" class="btn btn-primary" id="trac-webSuccessClose">Close</button></div></div>
+        <div class="form-error" id="trac-webError">Something went wrong. Please email me directly at <a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a>.</div>
       </form>
     </div>
   </div>
+
 </div>
 <script>
 // ========== TRACTIO JS ==========
 function initTractio() {
   const root = document.getElementById('section-tractio');
   if (!root) return;
-  // Particles
-  (function() {
-    const canvas = document.getElementById('trac-particles');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let w, h, dots;
-    function resize() {
-      const dpr = window.devicePixelRatio || 1;
-      w = canvas.clientWidth; h = canvas.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-    }
-    function init() {
-      resize();
-      const count = Math.min(100, Math.floor((w*h)/13000));
-      dots = Array.from({length:count}, () => ({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.8 + 0.7, vx: (Math.random()-0.5)*0.25, vy: (Math.random()-0.5)*0.25, a: Math.random()*0.4 + 0.35 }));
-    }
-    function tick() {
-      ctx.clearRect(0,0,w,h);
-      dots.forEach(d => {
-        d.x += d.vx; d.y += d.vy;
-        if (d.x < 0 || d.x > w) d.vx *= -1;
-        if (d.y < 0 || d.y > h) d.vy *= -1;
-        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI*2);
-        ctx.fillStyle = `rgba(249,115,22,${d.a})`; ctx.fill();
-      });
-      requestAnimationFrame(tick);
-    }
-    window.addEventListener('resize', init);
-    init(); tick();
-  })();
+
+  // Reset a specific Turnstile widget by passing its container element, so the
+  // two widgets on the page (quote modal + website modal) don't collide.
+  function resetTurnstile(formEl) {
+    if (!(window.turnstile && typeof window.turnstile.reset === 'function')) return;
+    const container = formEl && formEl.querySelector('.cf-turnstile');
+    if (!container) return;
+    try { window.turnstile.reset(container); } catch (e) {}
+  }
 
   // FAQ
   root.querySelectorAll('.faq-item').forEach(item => {
@@ -641,9 +580,10 @@ function initTractio() {
     });
   });
 
-  // Modal
+  // Quote / booking modal
   const modal = document.getElementById('trac-quoteModal');
   const modalClose = document.getElementById('trac-modalClose');
+  const quoteForm = document.getElementById('trac-quoteForm');
   const callDateEl = document.getElementById('trac-callDate');
   const callTimeEl = document.getElementById('trac-callTime');
   const callSlotsEl = document.getElementById('trac-callSlots');
@@ -656,21 +596,15 @@ function initTractio() {
   const serviceEl = document.getElementById('trac-service');
   let currentService = 'Phone Agent';
   function resetForm() {
-    const form = document.getElementById('trac-quoteForm');
-    if (form) form.reset();
-    // Clear any prior success/error state so the wizard is fresh each open
+    if (quoteForm) quoteForm.reset();
     const success = document.getElementById('trac-formSuccess');
     const error = document.getElementById('trac-formError');
     if (success) success.style.display = 'none';
     if (error) error.style.display = 'none';
-    // Clear time-slot selection and validation flags
     if (callSlotsEl) callSlotsEl.querySelectorAll('.trac-slot.selected').forEach(s => s.classList.remove('selected'));
     if (callTimeEl) callTimeEl.value = '';
     root.querySelectorAll('#trac-quoteForm .form-group.invalid').forEach(g => g.classList.remove('invalid'));
-    // Reset the Turnstile widget so a fresh token is required for the new booking
-    if (window.turnstile && typeof window.turnstile.reset === 'function') {
-      try { window.turnstile.reset(); } catch (e) {}
-    }
+    resetTurnstile(quoteForm);
     showStep(1);
   }
   function openModal(service) {
@@ -680,11 +614,9 @@ function initTractio() {
     modal.classList.add('open');
     modal.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
-    // Step 4 date picker: clamp to today minimum, default to tomorrow if empty
     if (callDateEl) {
       const today = new Date();
-      const min = today.toISOString().split('T')[0];
-      callDateEl.min = min;
+      callDateEl.min = today.toISOString().split('T')[0];
       if (!callDateEl.value) {
         const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
         callDateEl.value = tomorrow.toISOString().split('T')[0];
@@ -697,7 +629,7 @@ function initTractio() {
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 
-  // Step 4 time-slot picker
+  // Time-slot picker
   if (callSlotsEl && callTimeEl) {
     callSlotsEl.querySelectorAll('.trac-slot').forEach(slot => {
       slot.addEventListener('click', () => {
@@ -735,27 +667,17 @@ function initTractio() {
     f.addEventListener('change', () => f.closest('.form-group').classList.remove('invalid'));
   });
 
-  // Build Your Own calculator — stashes the selection and routes through the
-  // existing quote modal so Formspree gets the required name/email/phone
-  // and the Cloudflare Turnstile token along with the custom feature list.
+  // Build-your-own feature picker — no prices. Stashes the selected capabilities
+  // and routes through the existing quote modal so Formspree also gets the
+  // required name/email/phone and the Cloudflare Turnstile token.
   (function initBuildYourOwn() {
     const list = document.getElementById('trac-build-list');
     if (!list) return;
-    const setupEl = document.getElementById('trac-build-setup');
-    const moEl = document.getElementById('trac-build-mo');
     const submitBtn = document.getElementById('trac-build-submit');
     const hintEl = document.getElementById('trac-build-hint');
-    function fmt(n) { return '$' + n.toLocaleString('en-US'); }
     function recalc() {
-      let setup = 0, mo = 0, addOns = 0;
-      list.querySelectorAll('li.checked').forEach(li => {
-        setup += parseInt(li.dataset.setup, 10) || 0;
-        mo += parseInt(li.dataset.mo, 10) || 0;
-        if (li.dataset.required !== 'true') addOns += 1;
-      });
-      setupEl.textContent = fmt(setup);
-      moEl.textContent = fmt(mo);
-      // Require at least one add-on beyond the base phone agent
+      let addOns = 0;
+      list.querySelectorAll('li.checked').forEach(li => { if (li.dataset.required !== 'true') addOns += 1; });
       submitBtn.disabled = addOns === 0;
       hintEl.classList.toggle('hidden', addOns > 0);
     }
@@ -770,24 +692,17 @@ function initTractio() {
     submitBtn.addEventListener('click', () => {
       if (submitBtn.disabled) return;
       const selected = [];
-      let setup = 0, mo = 0;
-      list.querySelectorAll('li.checked').forEach(li => {
-        selected.push(li.dataset.name);
-        setup += parseInt(li.dataset.setup, 10) || 0;
-        mo += parseInt(li.dataset.mo, 10) || 0;
-      });
+      list.querySelectorAll('li.checked').forEach(li => selected.push(li.dataset.name));
       window.__tracBuildYourOwn = {
-        plan: 'Build Your Own',
-        selectedFeatures: selected.join(' | '),
-        setupTotal: '$' + setup.toLocaleString('en-US'),
-        monthlyTotal: '$' + mo.toLocaleString('en-US') + '/mo'
+        plan: 'AI phone agent — custom',
+        selectedFeatures: selected.join(' | ')
       };
       const opener = document.querySelector('#section-tractio [data-trac-open-quote]');
       if (opener) opener.click();
     });
   })();
 
-  document.getElementById('trac-quoteForm').addEventListener('submit', async (e) => {
+  quoteForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!validateStep(3)) return;
     const form = e.target;
@@ -803,7 +718,7 @@ function initTractio() {
     data['cf-turnstile-response'] = tsInput.value;
     if (window.__tracBuildYourOwn) {
       Object.assign(data, window.__tracBuildYourOwn);
-      data._subject = 'Tractio — Build Your Own quote request';
+      data._subject = 'Tractio — AI phone agent quote request';
     }
     try {
       const endpoint = SERVICE_ENDPOINTS[currentService] || SERVICE_ENDPOINTS['Phone Agent'];
@@ -819,7 +734,6 @@ function initTractio() {
   });
 
   // Website request form — separate, single-step form for the website service.
-  // No booking / date / time. Submits to the Website Formspree endpoint.
   (function initWebForm() {
     const webModal = document.getElementById('trac-webModal');
     const webForm = document.getElementById('trac-webForm');
@@ -839,7 +753,7 @@ function initTractio() {
       webLogoNote.classList.add('hidden');
       webForm.querySelectorAll('.form-group.invalid').forEach(g => g.classList.remove('invalid'));
       webForm.querySelectorAll('.form-group, .modal-actions, .modal-step-num, h3, p').forEach(el => { el.style.display = ''; });
-      if (window.turnstile && typeof window.turnstile.reset === 'function') { try { window.turnstile.reset(); } catch (e) {} }
+      resetTurnstile(webForm);
     }
     function openWebModal() {
       resetWebForm();
@@ -855,12 +769,13 @@ function initTractio() {
     document.getElementById('trac-webSuccessClose').addEventListener('click', closeWebModal);
     webModal.addEventListener('click', e => { if (e.target === webModal) closeWebModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && webModal.classList.contains('open')) closeWebModal(); });
-    webForm.querySelectorAll('input, textarea').forEach(f => {
+    webForm.querySelectorAll('input, textarea, select').forEach(f => {
       f.addEventListener('input', () => f.closest('.form-group') && f.closest('.form-group').classList.remove('invalid'));
+      f.addEventListener('change', () => f.closest('.form-group') && f.closest('.form-group').classList.remove('invalid'));
     });
     function validateWebForm() {
       let ok = true;
-      webForm.querySelectorAll('input[required], textarea[required]').forEach(f => {
+      webForm.querySelectorAll('input[required], textarea[required], select[required]').forEach(f => {
         const group = f.closest('.form-group');
         let valid = !!f.value.trim();
         if (valid && f.type === 'email') valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim());
