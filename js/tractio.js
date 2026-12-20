@@ -54,10 +54,9 @@
       });
     });
 
-    // ---- Forms: Formspree + Cloudflare Turnstile, inline confirmation ----
-    // Each form carries its own endpoint + its own .cf-turnstile widget, so a
-    // reset only ever targets that form's widget (passed by element, never by
-    // a shared name) — safe even when a site has several widgets.
+    // ---- Forms: Formspree, inline confirmation ----
+    // Each form posts to its own endpoint and uses a hidden _gotcha honeypot
+    // (handled server-side by Formspree) instead of a client-side challenge.
     root.querySelectorAll('form[data-formspree]').forEach(initForm);
 
     function initForm(form) {
@@ -76,12 +75,6 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (!validate(form)) return;
-
-        var token = form.querySelector('input[name="cf-turnstile-response"]');
-        if (!token || !token.value) {
-          alert('Please wait for the security check to finish loading, then try again.');
-          return;
-        }
 
         var btn = form.querySelector('button[type="submit"]');
         var label = btn ? btn.textContent : '';
@@ -103,7 +96,6 @@
           })
           .catch(function () {
             if (error) error.style.display = 'block';
-            resetTurnstile(form);
           })
           .finally(function () {
             if (btn) { btn.disabled = false; btn.textContent = label; }
@@ -122,13 +114,6 @@
         if (!v) ok = false;
       });
       return ok;
-    }
-
-    function resetTurnstile(form) {
-      if (!(window.turnstile && typeof window.turnstile.reset === 'function')) return;
-      var container = form.querySelector('.cf-turnstile');
-      if (!container) return;
-      try { window.turnstile.reset(container); } catch (e) {}
     }
   });
 })();

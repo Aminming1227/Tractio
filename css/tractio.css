@@ -235,7 +235,6 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 #section-tractio .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 #section-tractio .form-card .btn { width: 100%; margin-top: 4px; }
 #section-tractio .form-foot { color: var(--muted); font-size: 13px; text-align: center; margin-top: 16px; }
-#section-tractio .cf-turnstile { margin-bottom: 18px; }
 @media (max-width: 520px) { #section-tractio .form-row { grid-template-columns: 1fr; gap: 0; } #section-tractio .form-card { padding: 28px 22px; } }
 
 /* ----- Who it's for ----- */

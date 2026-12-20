@@ -13,8 +13,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tractio.css" />
-<!-- Cloudflare Turnstile -->
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <div id="section-tractio">
@@ -97,11 +95,11 @@
         <h2>Get told when it launches.</h2>
         <p>Leave your email and you'll get one message when the AI receptionist is available. Nothing else.</p>
       </div>
-      <form class="form-card narrow" data-formspree="https://formspree.io/f/xzdwkydv" data-subject="Tractio — AI receptionist launch list" novalidate>
+      <form class="form-card narrow" action="https://formspree.io/f/xzdwkydv" method="post" data-formspree="https://formspree.io/f/xzdwkydv" data-subject="Tractio — AI receptionist launch list" novalidate>
         <div class="form-fields">
           <div class="form-group"><label>Email</label><input type="email" name="email" required placeholder="you@yourbusiness.com" /><div class="err">Please enter a valid email.</div></div>
           <input type="hidden" name="list" value="AI receptionist launch" />
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAADXTTH75JvNuRpdN"></div>
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" class="btn btn-primary btn-lg">Notify me when it launches</button>
         </div>
         <div class="form-success"><strong>You're on the launch list.</strong><br>You'll get one email when the AI receptionist launches — nothing else.</div>
