@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Websites for local trades in the south Denver metro | Tractio</title>
+<meta name="description" content="A simple, mobile-friendly website built for your trade and the towns you serve in the south Denver metro. $500 once — no monthly fees. You own your domain; I handle hosting." />
+<meta property="og:title" content="Websites for local trades in the south Denver metro | Tractio">
+<meta property="og:description" content="A simple, mobile-friendly website built for your trade. $500 once, no monthly fees. You own your domain; I handle hosting.">
+<meta property="og:url" content="https://tractio.co/websites">
+<link rel="icon" type="image/png" href="/tractio-logo-2.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tractio.css" />
+<!-- Cloudflare Turnstile -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+<div id="section-tractio">
+
+  <!-- ============================================================
+       SHARED NAV — must stay BYTE-IDENTICAL in all three pages:
+       index.html, websites/index.html, ai-receptionist/index.html.
+       If you change it, change it in all three.
+       ============================================================ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="/" aria-label="Tractio home">
+        <svg class="mark" width="30" height="24" viewBox="0 0 30 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 5 H16 L22 5 L18 1 M22 5 L18 9" stroke="#E8622A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M2 12 H20 L26 12 L22 8 M26 12 L22 16" stroke="#E8622A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M2 19 H16 L22 19 L18 15 M22 19 L18 23" stroke="#E8622A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        Tractio
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="nav-menu">
+        <div class="nav-links">
+          <a href="/websites/" data-nav="/websites/">Websites</a>
+          <a href="/ai-receptionist/" data-nav="/ai-receptionist/">AI Receptionist<span class="soon">Coming soon</span></a>
+        </div>
+        <a class="btn btn-primary nav-cta" href="/#contact">Get in touch</a>
+      </div>
+    </div>
+  </nav>
+  <!-- ============== END SHARED NAV ============== -->
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <span class="eyebrow">Websites</span>
+        <h1>A website built for your <span class="hl">trade</span>, not a template.</h1>
+        <p class="sub">A simple, mobile-friendly site for small home-service businesses in the south Denver metro — your trade, your towns, and a contact form that emails you every enquiry.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary btn-lg" href="#contact">Get started</a>
+          <a class="btn btn-outline btn-lg" href="#pricing">See the price</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What you get -->
+  <section class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What you get</span>
+        <h2>Everything a small trade needs online.</h2>
+      </div>
+      <div class="svc-card">
+        <ul class="check-list">
+          <li>A site that works on a phone, where most of your customers are</li>
+          <li>Your trade and the towns you serve, front and centre</li>
+          <li>Your real contact details — phone, email, hours</li>
+          <li>A contact form that emails every enquiry straight to you</li>
+          <li>A simple logo if you don't have one</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Price</span>
+        <h2>$500. Paid once.</h2>
+      </div>
+      <div class="price-grid" style="grid-template-columns:1fr;max-width:520px;margin:0 auto">
+        <div class="price-card accented">
+          <h3>Custom website</h3>
+          <p class="p-sub">One build, one price. No monthly fee, ever.</p>
+          <div class="price-amount">$500 <span class="unit">one-time</span></div>
+          <p class="price-note-sm">$250 to start and $250 at launch.</p>
+          <ul class="check-list">
+            <li>Mobile-friendly site built from scratch</li>
+            <li>Simple logo included if you need one</li>
+            <li>Contact form that emails you</li>
+            <li>You own your domain; hosting is free to you</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact">Get started</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Details -->
+  <section class="alt">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">The details</span>
+        <h2>No surprises. Here's exactly how it works.</h2>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card">
+          <h3>What you provide</h3>
+          <p>You bring the raw material and I turn it into the site:</p>
+          <ul class="check-list">
+            <li>Your own text and business details</li>
+            <li>Your photos</li>
+            <li>Your trade, towns, and contact info</li>
+          </ul>
+        </div>
+        <div class="svc-card">
+          <h3>Domain &amp; hosting</h3>
+          <p>You buy your domain — about $12 a year — in your name, so you own it outright. I handle hosting, and it's free to you. No monthly bill from me.</p>
+        </div>
+        <div class="svc-card">
+          <h3>Changes after launch</h3>
+          <p>Need an edit down the line?</p>
+          <ul class="check-list">
+            <li>$25 for small changes — text, photos, hours</li>
+            <li>$50 for a new page or section</li>
+          </ul>
+        </div>
+        <div class="svc-card">
+          <h3>If we stop working together</h3>
+          <p>No lock-in. I keep your site online for 30 days, hand over all your files, and help your new developer point the domain. No charge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section>
+    <div class="container">
+      <p class="compare">Most companies that build websites for trades charge <strong>$99 to $299 every month</strong>, ongoing. This is <strong>$500, once</strong>.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">FAQ</span>
+        <h2>Website questions.</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item"><button class="faq-q" type="button">What's the total cost?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">$500, one time — $250 to start and $250 at launch. After that, there's no monthly fee. Later changes are $25 for small edits or $50 for a new page or section.</div></div></div>
+        <div class="faq-item"><button class="faq-q" type="button">Do I own the domain and the site?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Yes. You buy the domain in your own name — about $12 a year — so it's yours. I host the site for free. If we ever part ways, I keep it online for 30 days, hand over all your files, and help your new developer point the domain, at no charge.</div></div></div>
+        <div class="faq-item"><button class="faq-q" type="button">Do I need to write the content?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">You provide your own text, photos and business details, and I build the site around them. If something's rough, I'll help tidy it up so it reads well.</div></div></div>
+        <div class="faq-item"><button class="faq-q" type="button">How long does it take?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Once I have your details and photos, most sites come together quickly. You'll review it and request changes before it goes live.</div></div></div>
+        <div class="faq-item"><button class="faq-q" type="button">What if I don't have a logo?<span class="faq-icon">+</span></button><div class="faq-a"><div class="faq-a-inner">A simple logo is included if you don't have one. If you already have a logo, I'll use it.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Get started</span>
+        <h2>Tell me about your business.</h2>
+        <p>Send a few details and I'll get back to you by email, usually within a day.</p>
+      </div>
+      <form class="form-card" data-formspree="https://formspree.io/f/xwvgpybd" data-subject="Tractio — Website enquiry" novalidate>
+        <div class="form-fields">
+          <div class="form-row">
+            <div class="form-group"><label>First name</label><input type="text" name="firstName" required /><div class="err">Please enter your first name.</div></div>
+            <div class="form-group"><label>Last name</label><input type="text" name="lastName" required /><div class="err">Please enter your last name.</div></div>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" name="email" required /><div class="err">Please enter a valid email.</div></div>
+          <div class="form-group"><label>Phone <span style="color:var(--muted);font-weight:400">(optional)</span></label><input type="tel" name="phone" /></div>
+          <div class="form-group"><label>Business name</label><input type="text" name="businessName" required /><div class="err">Please enter your business name.</div></div>
+          <div class="form-group"><label>Your trade &amp; the towns you serve</label><input type="text" name="trade" required placeholder="e.g. Fencing — Castle Rock, Parker, Lone Tree" /><div class="err">Please tell me your trade and area.</div></div>
+          <div class="form-group"><label>Anything else? <span style="color:var(--muted);font-weight:400">(optional)</span></label><textarea name="message" rows="4" placeholder="What you're after, any site you like, or questions."></textarea></div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAADXTTH75JvNuRpdN"></div>
+          <button type="submit" class="btn btn-primary btn-lg">Send enquiry</button>
+          <p class="form-foot">Prefer email? <a href="mailto:hello.tractio@gmail.com" style="color:var(--accent);text-decoration:underline">hello.tractio@gmail.com</a></p>
+        </div>
+        <div class="form-success"><strong>Thanks — I've got your enquiry.</strong><br>I'll get back to you by email, usually within a day.</div>
+        <div class="form-error">Something went wrong. Please email me directly at <a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a>.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SHARED FOOTER — must stay BYTE-IDENTICAL in all three pages:
+       index.html, websites/index.html, ai-receptionist/index.html.
+       If you change it, change it in all three.
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="wordmark" href="/" aria-label="Tractio home">
+            <svg class="mark" width="30" height="24" viewBox="0 0 30 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2 5 H16 L22 5 L18 1 M22 5 L18 9" stroke="#E8622A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M2 12 H20 L26 12 L22 8 M26 12 L22 16" stroke="#E8622A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M2 19 H16 L22 19 L18 15 M22 19 L18 23" stroke="#E8622A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            Tractio
+          </a>
+          <p>Custom websites for small home-service businesses across the south Denver metro.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/websites/">Websites</a></li>
+            <li><a href="/ai-receptionist/">AI Receptionist</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="/#contact">Contact form</a></li>
+            <li><a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Tractio. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- ============== END SHARED FOOTER ============== -->
+
+</div>
+<script src="/js/tractio.js" defer></script>
+</body>
+</html>
