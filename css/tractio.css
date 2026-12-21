@@ -35,7 +35,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 #section-tractio .nav { position: sticky; top: 0; z-index: 100; background: rgba(253,248,243,0.86); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); }
 #section-tractio .nav-inner { max-width: 1140px; margin: 0 auto; height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; gap: 24px; }
 #section-tractio .wordmark { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; color: var(--ink); }
-#section-tractio .wordmark .mark { flex-shrink: 0; }
+#section-tractio .wordmark .mark { flex-shrink: 0; display: block; height: 29px; width: auto; }
 #section-tractio .nav-links { display: flex; gap: 30px; }
 #section-tractio .nav-links a { color: var(--muted); font-size: 15px; font-weight: 600; transition: color .18s; }
 #section-tractio .nav-links a:hover { color: var(--accent); }
