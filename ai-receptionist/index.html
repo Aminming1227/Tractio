@@ -98,12 +98,122 @@
         <div class="form-fields">
           <div class="form-group"><label>Email</label><input type="email" name="email" required placeholder="you@yourbusiness.com" /><div class="err">Please enter a valid email.</div></div>
           <input type="hidden" name="list" value="AI receptionist launch" />
+          <input type="hidden" name="source" value="waitlist" />
           <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" class="btn btn-primary btn-lg">Notify me when it launches</button>
         </div>
         <div class="form-success"><strong>You're on the launch list.</strong><br>You'll get one email when the AI receptionist launches — nothing else.</div>
         <div class="form-error">Something went wrong. Please email <a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a> to be added to the list.</div>
       </form>
+    </div>
+  </section>
+
+  <!-- Missed-call calculator -->
+  <section id="calculator">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Do the math</span>
+        <h2>What are missed calls costing you?</h2>
+        <p>Put in your own numbers. Nothing is saved, and nothing shows until you fill in the first three boxes.</p>
+      </div>
+
+      <div class="calc-wrap">
+        <div class="calc-card">
+          <div class="calc-grid" id="calc-grid">
+            <div class="calc-field">
+              <label for="calc-calls">Calls per week</label>
+              <div class="calc-inwrap">
+                <input id="calc-calls" class="calc-input" type="number" inputmode="numeric" autocomplete="off" min="5" max="400" step="1" placeholder="e.g. 60" data-required="1" />
+              </div>
+              <span class="calc-hint">Roughly how many calls you get in a normal week.</span>
+            </div>
+
+            <div class="calc-field">
+              <label for="calc-value">Average job value</label>
+              <div class="calc-inwrap has-prefix">
+                <span class="calc-affix prefix">$</span>
+                <input id="calc-value" class="calc-input" type="number" inputmode="numeric" autocomplete="off" min="50" max="20000" step="1" placeholder="e.g. 450" data-required="1" />
+              </div>
+              <span class="calc-hint">What a typical job is worth to you.</span>
+            </div>
+
+            <div class="calc-field">
+              <label for="calc-book">Of callers who get through, how many book?</label>
+              <div class="calc-inwrap has-suffix">
+                <input id="calc-book" class="calc-input" type="number" inputmode="numeric" autocomplete="off" min="5" max="95" step="1" placeholder="e.g. 50" data-required="1" />
+                <span class="calc-affix suffix">%</span>
+              </div>
+              <span class="calc-hint">Out of the people you actually speak to, how many turn into a job.</span>
+            </div>
+
+            <div class="calc-field">
+              <label for="calc-unanswered">Calls that go unanswered <span class="calc-tag">Estimate</span></label>
+              <div class="calc-inwrap has-suffix">
+                <input id="calc-unanswered" class="calc-input" type="number" inputmode="numeric" autocomplete="off" min="0" max="70" step="1" value="25" data-default="25" />
+                <span class="calc-affix suffix">%</span>
+              </div>
+              <span class="calc-hint">Our estimate — change it. The calls that ring out while you're on a job or up a ladder.</span>
+            </div>
+
+            <div class="calc-field">
+              <label for="calc-neverback">Missed callers who never call back <span class="calc-tag">Estimate</span></label>
+              <div class="calc-inwrap has-suffix">
+                <input id="calc-neverback" class="calc-input" type="number" inputmode="numeric" autocomplete="off" min="0" max="100" step="1" value="75" data-default="75" />
+                <span class="calc-affix suffix">%</span>
+              </div>
+              <span class="calc-hint">Our estimate — change it. Most just call the next business on the list.</span>
+            </div>
+
+            <div class="calc-field">
+              <label for="calc-margin">Your profit margin on a job <span class="calc-tag">Estimate</span></label>
+              <div class="calc-inwrap has-suffix">
+                <input id="calc-margin" class="calc-input" type="number" inputmode="numeric" autocomplete="off" min="5" max="90" step="1" value="40" data-default="40" />
+                <span class="calc-affix suffix">%</span>
+              </div>
+              <span class="calc-hint">Our estimate — change it. What's left after materials, fuel and labour.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-results" id="calc-results" aria-live="polite">
+          <p class="calc-empty" id="calc-empty">Fill in the three boxes above to see your number.</p>
+          <div class="calc-figures" id="calc-figures" hidden>
+            <p class="calc-headline">Missed calls are costing you about <strong id="calc-year">$0</strong> a year</p>
+            <p class="calc-profit">Roughly <strong id="calc-profit">$0</strong> of that is profit.</p>
+            <div class="calc-support">
+              <div class="calc-stat"><span class="val" id="calc-missed">0</span><span class="lab">Missed calls a month</span></div>
+              <div class="calc-stat"><span class="val" id="calc-lostcust">0</span><span class="lab">Customers lost a month</span></div>
+              <div class="calc-stat"><span class="val" id="calc-lostmo">$0</span><span class="lab">Lost per month</span></div>
+            </div>
+            <p class="calc-note">These are estimates based on the numbers you entered.</p>
+          </div>
+        </div>
+
+        <form class="form-card calc-email" id="calc-email-form" action="https://formspree.io/f/xzdwkydv" method="post" data-formspree="https://formspree.io/f/xzdwkydv" data-subject="Tractio — Missed-call calculator summary" novalidate hidden>
+          <div class="form-fields">
+            <p class="calc-email-q">Want this as a one-page summary you can keep?</p>
+            <div class="calc-email-row">
+              <div class="form-group">
+                <input id="calc-email" type="email" name="email" required aria-label="Email" placeholder="you@yourbusiness.com" />
+                <div class="err">Please enter a valid email.</div>
+              </div>
+              <button type="submit" class="btn btn-primary">Send it to me</button>
+            </div>
+            <p class="form-foot">Sends you the summary and your numbers. Nothing else.</p>
+            <input type="hidden" name="source" value="calculator" />
+            <input type="hidden" name="calls_per_week" id="hid-calls" />
+            <input type="hidden" name="avg_job_value" id="hid-value" />
+            <input type="hidden" name="book_rate_pct" id="hid-book" />
+            <input type="hidden" name="unanswered_pct" id="hid-unanswered" />
+            <input type="hidden" name="never_back_pct" id="hid-neverback" />
+            <input type="hidden" name="profit_margin_pct" id="hid-margin" />
+            <input type="hidden" name="lost_revenue_year" id="hid-year" />
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          </div>
+          <div class="form-success"><strong>On its way.</strong><br>Check your inbox for your one-page summary with the numbers you entered.</div>
+          <div class="form-error">Something went wrong. Please email <a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a> and I'll send it over.</div>
+        </form>
+      </div>
     </div>
   </section>
 

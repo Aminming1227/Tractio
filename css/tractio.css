@@ -240,3 +240,53 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* ----- Who it's for ----- */
 #section-tractio .who-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 720px; margin: 0 auto; }
 #section-tractio .who-chip { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 600; box-shadow: var(--shadow-sm); }
+
+/* ----- Missed-call calculator ----- */
+#section-tractio .calc-wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+#section-tractio .calc-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 36px; box-shadow: var(--shadow-sm); }
+#section-tractio .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 22px; }
+#section-tractio .calc-field { min-width: 0; }
+#section-tractio .calc-field label { display: block; color: var(--ink); font-size: 13px; font-weight: 600; margin-bottom: 8px; line-height: 1.4; }
+#section-tractio .calc-tag { display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-sf); border-radius: 999px; padding: 2px 7px; margin-left: 4px; vertical-align: middle; }
+#section-tractio .calc-inwrap { position: relative; }
+#section-tractio .calc-input { width: 100%; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font-family: inherit; font-size: 16px; transition: border-color .18s; -moz-appearance: textfield; }
+#section-tractio .calc-input::-webkit-outer-spin-button, #section-tractio .calc-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#section-tractio .calc-input:focus { outline: none; border-color: var(--accent); }
+#section-tractio .calc-inwrap.has-prefix .calc-input { padding-left: 30px; }
+#section-tractio .calc-inwrap.has-suffix .calc-input { padding-right: 36px; }
+#section-tractio .calc-affix { position: absolute; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; font-weight: 600; pointer-events: none; }
+#section-tractio .calc-affix.prefix { left: 14px; }
+#section-tractio .calc-affix.suffix { right: 14px; }
+#section-tractio .calc-field.invalid .calc-input { border-color: #c0392b; }
+#section-tractio .calc-hint { display: block; margin-top: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+#section-tractio .calc-results { text-align: center; padding: 8px 0; }
+#section-tractio .calc-empty { color: var(--muted); font-size: 17px; padding: 16px 0; }
+#section-tractio .calc-headline { font-size: clamp(31px, 5.2vw, 48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; }
+#section-tractio .calc-headline strong { color: var(--accent); font-weight: 800; }
+#section-tractio .calc-profit { font-size: clamp(16px, 2.2vw, 20px); font-weight: 600; color: var(--ink); margin-top: 12px; }
+#section-tractio .calc-profit strong { color: var(--accent); }
+#section-tractio .calc-support { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+#section-tractio .calc-stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 12px; box-shadow: var(--shadow-sm); min-width: 0; }
+#section-tractio .calc-stat .val { display: block; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); overflow-wrap: break-word; }
+#section-tractio .calc-stat .lab { display: block; font-size: 12.5px; color: var(--muted); margin-top: 5px; line-height: 1.35; }
+#section-tractio .calc-note { color: var(--muted); font-size: 13px; margin-top: 22px; }
+
+#section-tractio .calc-email .calc-email-q { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 14px; }
+#section-tractio .calc-email-row { display: flex; gap: 12px; align-items: flex-start; }
+#section-tractio .calc-email-row .form-group { flex: 1; margin-bottom: 0; }
+#section-tractio .calc-email-row input { width: 100%; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font-family: inherit; font-size: 16px; transition: border-color .18s; }
+#section-tractio .calc-email-row input:focus { outline: none; border-color: var(--accent); }
+#section-tractio .calc-email-row .form-group.invalid input { border-color: #c0392b; }
+#section-tractio .calc-email-row .btn { flex-shrink: 0; width: auto; white-space: nowrap; margin-top: 0; }
+#section-tractio .calc-email .form-foot { text-align: left; margin-top: 12px; }
+
+@media (max-width: 560px) {
+  #section-tractio .calc-card { padding: 26px 20px; }
+  #section-tractio .calc-grid { grid-template-columns: 1fr; gap: 20px; }
+  #section-tractio .calc-support { grid-template-columns: 1fr; gap: 12px; }
+  #section-tractio .calc-stat { display: flex; align-items: baseline; justify-content: space-between; text-align: left; padding: 14px 18px; }
+  #section-tractio .calc-stat .lab { margin-top: 0; }
+  #section-tractio .calc-email-row { flex-direction: column; }
+  #section-tractio .calc-email-row .btn { width: 100%; }
+}
