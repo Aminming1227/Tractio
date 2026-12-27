@@ -1,0 +1,16 @@
+name = "tractio-lead-response"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+FORMSPREE_ENDPOINT = "https://formspree.io/f/xwvgpybd"
+FROM_ADDRESS = "Amin at Tractio <onboarding@resend.dev>"
+REPLY_TO = "hello.tractio@gmail.com"
+
+# RESEND_API_KEY is a secret, so it does not belong in this file. Set it with:
+#   npx wrangler secret put RESEND_API_KEY
+
+# Keeps logs in the Cloudflare dashboard, including failed auto-replies.
+[observability]
+enabled = true

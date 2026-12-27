@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lead response test | Tractio</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/img/favicon-512.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tractio.css" />
+</head>
+<body>
+<div id="section-tractio">
+
+  <!-- ============================================================
+       SHARED NAV — must stay BYTE-IDENTICAL in all three pages:
+       index.html, websites/index.html, ai-receptionist/index.html.
+       If you change it, change it in all three.
+       ============================================================ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="/" aria-label="Tractio home">
+        <img src="/img/tractio-mark-orange.png" alt="Tractio" width="36" height="29">
+        Tractio
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="nav-menu">
+        <div class="nav-links">
+          <a href="/" data-nav="/">Home</a>
+          <a href="/websites/" data-nav="/websites/">Websites</a>
+          <a href="/ai-receptionist/" data-nav="/ai-receptionist/">AI Receptionist<span class="soon">Coming soon</span></a>
+        </div>
+        <a class="btn btn-primary nav-cta" href="/#contact">Get in touch</a>
+      </div>
+    </div>
+  </nav>
+  <!-- ============== END SHARED NAV ============== -->
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Get started</span>
+        <h2>Tell me about your business.</h2>
+        <p>Send a few details and I'll get back to you by email, usually within a day.</p>
+      </div>
+      <!-- Posts to the Cloudflare Worker in /worker, not straight to Formspree.
+           js/tractio.js submits to data-formspree; keep action the same URL. -->
+      <form class="form-card" action="https://tractio-lead-response.YOUR-SUBDOMAIN.workers.dev" method="post" data-formspree="https://tractio-lead-response.YOUR-SUBDOMAIN.workers.dev" data-subject="Tractio — Lead response test" novalidate>
+        <div class="form-fields">
+          <div class="form-group"><label for="lead-name">Name <span style="color:var(--muted);font-weight:400">(optional)</span></label><input type="text" id="lead-name" name="name" autocomplete="name" /></div>
+          <div class="form-group"><label for="lead-email">Email</label><input type="email" id="lead-email" name="email" autocomplete="email" required /><div class="err">Please enter a valid email.</div></div>
+          <div class="form-group"><label for="lead-business">Business name</label><input type="text" id="lead-business" name="business" autocomplete="organization" required /><div class="err">Please enter your business name.</div></div>
+          <div class="form-group"><label for="lead-message">What do you need?</label><textarea id="lead-message" name="message" rows="4" required placeholder="Your trade, the towns you serve, and what you're after."></textarea><div class="err">Please tell me a bit about what you need.</div></div>
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="btn btn-primary btn-lg">Send message</button>
+          <p class="form-foot">Prefer email? <a href="mailto:hello.tractio@gmail.com" style="color:var(--accent);text-decoration:underline">hello.tractio@gmail.com</a></p>
+        </div>
+        <div class="form-success"><strong>Thanks — I've got your message.</strong><br>I'll get back to you by email, usually within a day.</div>
+        <div class="form-error">Something went wrong. Please email me directly at <a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a>.</div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SHARED FOOTER — must stay BYTE-IDENTICAL in all three pages:
+       index.html, websites/index.html, ai-receptionist/index.html.
+       If you change it, change it in all three.
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="wordmark" href="/" aria-label="Tractio home">
+            <img src="/img/tractio-mark-orange.png" alt="Tractio" width="36" height="29">
+            Tractio
+          </a>
+          <p>Custom websites for small home-service businesses.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/websites/">Websites</a></li>
+            <li><a href="/ai-receptionist/">AI Receptionist</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="/#contact">Contact form</a></li>
+            <li><a href="mailto:hello.tractio@gmail.com">hello.tractio@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Tractio. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- ============== END SHARED FOOTER ============== -->
+
+</div>
+<script src="/js/tractio.js" defer></script>
+</body>
+</html>
